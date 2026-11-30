@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const dataUrl = new URL('geoguessr-data.json?v=local-photos-2', document.baseURI);
+  const dataUrl = new URL('geoguessr-data.json?v=local-photos-3', document.baseURI);
   const roundsPerGame = 5;
   const elements = Object.fromEntries([
     'start', 'round-count', 'project-photo', 'photo-placeholder', 'photo-frame', 'image-count',
