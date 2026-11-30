@@ -48,6 +48,9 @@
   }
 
   async function imageSlides(item) {
+    if (item.src) {
+      return [{url: item.src, crop: false, label: item.label}];
+    }
     if (item.preview) {
       return [{url: BASE + item.preview, crop: false, label: item.label}];
     }
