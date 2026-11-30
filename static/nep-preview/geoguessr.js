@@ -1,8 +1,8 @@
 (() => {
   'use strict';
 
-  const BASE = '/static/nep-preview/';
-  const PROJECTS = 'https://research.bettergov.ph/static/nep-preview/project-documents.html?project=';
+  const dataUrl = new URL('geoguessr-data.json?v=local-photos-2', document.baseURI);
+  const roundsPerGame = 5;
   const elements = Object.fromEntries([
     'start', 'round-count', 'project-photo', 'photo-placeholder', 'photo-frame', 'image-count',
     'round-label', 'round-pill', 'photo-source-label', 'map-heading', 'map-hint', 'guess',
@@ -11,21 +11,12 @@
   ].map(id => [id, document.getElementById(id)]));
   const rounds = [];
   let map, guessMarker, answerMarker, line, mapClick;
-  let roundIndex = 0, score = 0, placed = null, revealed = false, roundPhotos = [];
+  let roundIndex = 0, score = 0, placed = null, revealed = false;
+  let candidates = [], currentProject = null, gameSize = 0;
 
-  const pdfjsReady = new Promise(resolve => {
-    if (window.pdfjsLib) {
-      resolve(window.pdfjsLib);
-      return;
-    }
-    const script = document.querySelector('script[src*="pdf.min.js"]');
-    if (!script) {
-      resolve(null);
-      return;
-    }
-    script.addEventListener('load', () => resolve(window.pdfjsLib), {once: true});
-    script.addEventListener('error', () => resolve(null), {once: true});
-  });
+  function takeRandom(items) {
+    return items.splice(Math.floor(Math.random() * items.length), 1)[0];
+  }
 
   const number = value => new Intl.NumberFormat('en-PH').format(value);
 
@@ -35,58 +26,6 @@
     const dLat = radians(b[0] - a[0]), dLon = radians(b[1] - a[1]);
     const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
     return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
-  }
-
-  function pointsFor(project) {
-    return [...new Map(project.stages.flatMap(row => row.points || [])
-      .map(point => [`${point[0]},${point[1]}`, point])).values()];
-  }
-
-  function photoKey(item) {
-    if (item.preview) return item.preview;
-    return item.url;
-  }
-
-  async function imageSlides(item) {
-    if (item.src) {
-      return [{url: item.src, crop: false, label: item.label}];
-    }
-    if (item.preview) {
-      return [{url: BASE + item.preview, crop: false, label: item.label}];
-    }
-    if (item.format === 'image') {
-      return [{url: item.url, crop: true, label: item.label}];
-    }
-    const pdfjsLib = await pdfjsReady;
-    if (!pdfjsLib) throw new Error('PDF photo viewer could not be loaded');
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    const pdf = await pdfjsLib.getDocument({url: item.url}).promise;
-    const slides = [];
-    for (let pageNumber = 1; pageNumber <= Math.min(pdf.numPages, 12); pageNumber += 1) {
-      const page = await pdf.getPage(pageNumber);
-      const viewport = page.getViewport({scale: 1.4});
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.round(viewport.width);
-      canvas.height = Math.round(viewport.height);
-      await page.render({canvasContext: canvas.getContext('2d'), viewport}).promise;
-      slides.push({url: canvas.toDataURL('image/jpeg', 0.88), crop: true, label: item.label});
-    }
-    return slides;
-  }
-
-  function cropCoordinates() {
-    const image = elements['project-photo'];
-    const width = image.naturalWidth;
-    const height = image.naturalHeight;
-    if (!width || !height) return;
-    const landscape = width / height > 1.18;
-    const crop = landscape ? Math.round(height * 0.22) : Math.round(height * 0.13);
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = Math.max(1, height - crop);
-    canvas.getContext('2d').drawImage(image, 0, 0, width, canvas.height, 0, 0, width, canvas.height);
-    image.src = canvas.toDataURL('image/jpeg', 0.91);
-    image.dataset.cropped = 'true';
   }
 
   function mapIcon(color) {
@@ -104,7 +43,7 @@
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(map);
     mapClick = event => {
-      if (revealed) return;
+      if (revealed || !currentProject) return;
       placed = [event.latlng.lat, event.latlng.lng];
       if (guessMarker) guessMarker.setLatLng(event.latlng);
       else guessMarker = L.marker(event.latlng, {icon: mapIcon('#c2734c')}).addTo(map);
@@ -129,52 +68,51 @@
     map.setView([12.8, 122.5], 5);
   }
 
-  function placePhoto(slide) {
-    elements['project-photo'].hidden = true;
-    elements['photo-placeholder'].hidden = false;
-    elements['project-photo'].dataset.cropped = 'false';
-    elements['project-photo'].onload = () => {
-      if (slide.crop && elements['project-photo'].dataset.cropped !== 'true') cropCoordinates();
-      elements['project-photo'].hidden = false;
-      elements['photo-placeholder'].hidden = true;
-    };
-    elements['project-photo'].onerror = () => {
-      elements['project-photo'].hidden = true;
-      elements['photo-placeholder'].hidden = false;
-      elements['round-label'].textContent = 'PHOTO UNAVAILABLE · SKIP OR TRY ANOTHER PROJECT';
-    };
-    elements['photo-source-label'].textContent = slide.label.toUpperCase();
-    elements['project-photo'].src = slide.url;
-  }
-
   async function showRound() {
-    const current = rounds[roundIndex];
+    currentProject = null;
     clearMap();
-    elements['round-pill'].textContent = `${String(roundIndex + 1).padStart(2, '0')} / 05`;
-    elements['round-label'].textContent = `PROJECT ${String(roundIndex + 1).padStart(2, '0')}`;
-    roundPhotos = [];
+    elements.start.disabled = true;
+    const image = elements['project-photo'];
+    image.hidden = true;
+    elements['photo-placeholder'].hidden = false;
+    elements['round-label'].textContent = 'LOADING PHOTO…';
     elements['image-count'].textContent = '';
-    const photos = current.photos.slice().sort(() => Math.random() - 0.5);
-    for (const item of photos) {
-      try {
-        roundPhotos.push(...await imageSlides(item));
-      } catch (error) {
-        console.warn('Geotagged photo could not be loaded', item.url, error);
+
+    while (candidates.length) {
+      const project = takeRandom(candidates);
+      const photos = [...project.photos];
+      while (photos.length) {
+        const photo = takeRandom(photos);
+        // Older manifests used a leading slash for paths within this directory.
+        image.src = new URL(photo.src.replace(/^\//, ''), dataUrl).href;
+        try {
+          await image.decode();
+        } catch {
+          continue;
+        }
+        currentProject = project;
+        image.hidden = false;
+        elements['photo-placeholder'].hidden = true;
+        elements['photo-source-label'].textContent = photo.label.toUpperCase();
+        elements['image-count'].textContent = 'PROJECT PHOTO';
+        const position = String(roundIndex + 1).padStart(2, '0');
+        elements['round-label'].textContent = `PROJECT ${position}`;
+        elements['round-pill'].textContent = `${position} / ${String(gameSize).padStart(2, '0')}`;
+        elements.start.disabled = false;
+        return;
       }
     }
-    if (!roundPhotos.length) {
-      elements['round-label'].textContent = 'PHOTO SOURCE UNAVAILABLE';
-      elements['photo-source-label'].textContent = 'TRY ANOTHER PROJECT';
-      elements['round-count'].textContent = `${number(rounds.length)} photo locations · some source files may be unavailable`;
-      return;
-    }
-    const slide = roundPhotos[Math.floor(Math.random() * roundPhotos.length)];
-    elements['image-count'].textContent = roundPhotos.length > 1 ? `1 / ${roundPhotos.length} · RANDOM PHOTO` : '1 PHOTO';
-    placePhoto(slide);
+
+    image.removeAttribute('src');
+    elements.start.disabled = false;
+    elements['round-label'].textContent = 'NO PROJECT PHOTOS LOADED';
+    elements['round-count'].textContent = 'Select Start exploring to retry.';
+    if (roundIndex > 0) finish();
   }
 
   function scoreRound() {
-    const project = rounds[roundIndex];
+    if (!currentProject || !placed || revealed) return;
+    const project = currentProject;
     const answer = project.points[0];
     const km = distanceKm(placed, answer);
     const points = Math.round(5000 * Math.exp(-km / 900));
@@ -202,7 +140,7 @@
   }
 
   function finish() {
-    elements['total-score'].textContent = `${number(score)} / 25,000`;
+    elements['total-score'].textContent = `${number(score)} / ${number(roundIndex * 5000)}`;
     elements['score-copy'].textContent = score > 20000 ? 'You read the landscape beautifully.' : score > 10000 ? 'You found your way across the islands.' : 'The next field trip is already calling.';
     elements.finish.hidden = false;
   }
@@ -211,11 +149,11 @@
     if (!map) initializeMap();
     map.invalidateSize();
     elements.finish.hidden = true;
-    elements.start.disabled = true;
+    candidates = [...rounds];
+    gameSize = Math.min(roundsPerGame, candidates.length);
     roundIndex = 0;
     score = 0;
     await showRound();
-    elements.start.disabled = false;
   }
 
   elements.guess.addEventListener('click', scoreRound);
@@ -223,17 +161,19 @@
   elements.again.addEventListener('click', begin);
   elements.continue.addEventListener('click', async () => {
     roundIndex += 1;
-    if (roundIndex >= rounds.length) finish();
+    if (roundIndex >= gameSize) finish();
     else await showRound();
   });
 
-  fetch(BASE + 'geoguessr-data.json')
+  fetch(dataUrl)
     .then(response => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return response.json();
     })
     .then(data => {
-      rounds.push(...data.rounds);
+      rounds.push(...data.rounds.filter(project =>
+        project.photos.length && project.photos.every(photo => typeof photo.src === 'string')));
+      if (!rounds.length) throw new Error('No local project photos in the manifest');
       elements['round-count'].textContent = `${number(rounds.length)} photo locations · five per game`;
       elements.start.disabled = false;
     })

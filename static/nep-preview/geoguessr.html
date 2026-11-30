@@ -5,15 +5,14 @@
 <meta name="theme-color" content="#f7f6f2">
 <title>Project Fieldnotes · BetterGov</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="geoguessr.css">
+<link rel="stylesheet" href="geoguessr.css?v=local-photos-2">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
-<script src="geoguessr.js" defer></script>
+<script src="geoguessr.js?v=local-photos-2" defer></script>
 </head>
 <body>
 <header class="topbar"><a class="wordmark" href="/static/nep-preview/">BETTERGOV<span> / FIELDNOTES</span></a><a class="source-link" href="https://research.bettergov.ph/static/nep-preview/repeats.html">FY2027 research ↗</a></header>
 <main class="layout">
-  <section class="intro"><p class="eyebrow">DPWH · FY2027 · FIELD GAME</p><h1>Where was<br>this project?</h1><p class="lede">Look closely at the site. Place your pin on the Philippines, then see how close your guess came.</p><button id="start" class="start-button" type="button">Start exploring <span aria-hidden="true">↗</span></button><p class="round-count" id="round-count">Loading photo locations…</p></section>
+  <section class="intro"><p class="eyebrow">DPWH · FY2027 · FIELD GAME</p><h1>Where was<br>this project?</h1><p class="lede">Look closely at the site. Place your pin on the Philippines, then see how close your guess came.</p><button id="start" class="start-button" type="button" disabled>Start exploring <span aria-hidden="true">↗</span></button><p class="round-count" id="round-count">Loading photo locations…</p></section>
   <section class="game" aria-label="Project location guessing game">
     <div class="photo-card"><div class="photo-frame" id="photo-frame"><div class="photo-placeholder" id="photo-placeholder"><span class="sun"></span><span class="ridge ridge-back"></span><span class="ridge ridge-front"></span><span class="road"></span><span class="placeholder-note">A project site in the Philippines</span></div><img id="project-photo" alt="Geotagged photo of a project site" hidden><span class="image-count" id="image-count"></span></div><div class="photo-caption"><span id="round-label">READY WHEN YOU ARE</span><span id="photo-source-label">DPWH TRANSPARENCY PHOTO</span></div></div>
     <div class="map-panel"><div class="map-topline"><div><p class="eyebrow">YOUR GUESS</p><h2 id="map-heading">Tap the map to drop a pin</h2></div><span class="round-pill" id="round-pill">01 / 05</span></div><div id="map" role="application" aria-label="Map of the Philippines. Tap to place your guess."></div><div class="map-footer"><span id="map-hint">Pin a place anywhere in the Philippines</span><button id="guess" class="guess-button" type="button" disabled>Make guess <span>→</span></button></div></div>
