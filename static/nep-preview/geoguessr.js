@@ -13,6 +13,20 @@
   let map, guessMarker, answerMarker, line, mapClick;
   let roundIndex = 0, score = 0, placed = null, revealed = false, roundPhotos = [];
 
+  const pdfjsReady = new Promise(resolve => {
+    if (window.pdfjsLib) {
+      resolve(window.pdfjsLib);
+      return;
+    }
+    const script = document.querySelector('script[src*="pdf.min.js"]');
+    if (!script) {
+      resolve(null);
+      return;
+    }
+    script.addEventListener('load', () => resolve(window.pdfjsLib), {once: true});
+    script.addEventListener('error', () => resolve(null), {once: true});
+  });
+
   const number = value => new Intl.NumberFormat('en-PH').format(value);
 
   function distanceKm(a, b) {
@@ -40,6 +54,9 @@
     if (item.format === 'image') {
       return [{url: item.url, crop: true, label: item.label}];
     }
+    const pdfjsLib = await pdfjsReady;
+    if (!pdfjsLib) throw new Error('PDF photo viewer could not be loaded');
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     const pdf = await pdfjsLib.getDocument({url: item.url}).promise;
     const slides = [];
     for (let pageNumber = 1; pageNumber <= Math.min(pdf.numPages, 12); pageNumber += 1) {
@@ -114,7 +131,7 @@
     elements['photo-placeholder'].hidden = false;
     elements['project-photo'].dataset.cropped = 'false';
     elements['project-photo'].onload = () => {
-      if (slide.crop) cropCoordinates();
+      if (slide.crop && elements['project-photo'].dataset.cropped !== 'true') cropCoordinates();
       elements['project-photo'].hidden = false;
       elements['photo-placeholder'].hidden = true;
     };
@@ -134,15 +151,18 @@
     elements['round-label'].textContent = `PROJECT ${String(roundIndex + 1).padStart(2, '0')}`;
     roundPhotos = [];
     elements['image-count'].textContent = '';
-    for (const item of current.photos) {
+    const photos = current.photos.slice().sort(() => Math.random() - 0.5);
+    for (const item of photos) {
       try {
         roundPhotos.push(...await imageSlides(item));
       } catch (error) {
-        console.info('Skipping unavailable geotagged photo', error);
+        console.warn('Geotagged photo could not be loaded', item.url, error);
       }
     }
     if (!roundPhotos.length) {
-      elements['round-label'].textContent = 'NO DISPLAYABLE PHOTO · SKIP OR TRY ANOTHER PROJECT';
+      elements['round-label'].textContent = 'PHOTO SOURCE UNAVAILABLE';
+      elements['photo-source-label'].textContent = 'TRY ANOTHER PROJECT';
+      elements['round-count'].textContent = `${number(rounds.length)} photo locations · some source files may be unavailable`;
       return;
     }
     const slide = roundPhotos[Math.floor(Math.random() * roundPhotos.length)];
@@ -221,8 +241,4 @@
     });
   elements.start.disabled = true;
 
-  const pdfjs = document.createElement('script');
-  pdfjs.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-  pdfjs.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; };
-  document.head.append(pdfjs);
 })();
