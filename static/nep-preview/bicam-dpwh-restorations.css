@@ -1,0 +1,39 @@
+:root {
+  --senate-cut: #185b9b;
+  --rebound: #ad2029;
+}
+.intro { padding-bottom: 16px; }
+.panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  margin-bottom: 17px;
+  padding: clamp(13px, 2vw, 22px);
+}
+.panel h2 { font-size: clamp(1.2rem, 3vw, 1.55rem); letter-spacing: -.025em; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 7px 12px; flex-wrap: wrap; }
+.button { background: var(--white); color: var(--blue); border: 1px solid #9db1c7; border-radius: 4px; padding: 5px 9px; font-size: .85rem; }
+.date-note, .muted, .department-note, #refresh-status { color: var(--muted); font-size: .87rem; }
+.date-note, #refresh-status, .department-note { margin: 7px 0; }
+.stages { margin-bottom: 13px; }
+.stages dd { font-size: clamp(1.04rem, 2.2vw, 1.4rem); }
+.stages small { display: block; color: var(--muted); font-size: .75rem; }
+.chart-blurb { margin-top: 5px; }
+.senate-cut-fill { background: var(--senate-cut); }
+.rebound-fill { background: var(--rebound); }
+.rebound-label, .positive { color: var(--rebound); }
+#chart-rows { margin-top: 6px; border-top: 1px solid var(--line); }
+#chart-rows .chart-measure { grid-template-columns: minmax(0, 1fr) 8rem; }
+.chart-region { color: var(--blue); font-weight: 720; font-size: .84rem; text-decoration: underline; text-underline-offset: .15em; padding: 0; text-align: left; background: transparent; border: 0; }
+.chart-region small { display: block; color: var(--muted); font-size: .74rem; font-weight: 500; }
+#project-table table { min-width: 800px; }
+#project-table .project-title { min-width: 220px; }
+#project-table td span + a { display: block; }
+.source-list a { display: block; width: fit-content; }
+#project-table tbody .pending { color: var(--muted); }
+.methods { max-width: 900px; margin: 20px 0; font-size: .88rem; color: var(--muted); }
+.methods h2 { font-size: 1.04rem; margin-bottom: 6px; }
+@media (max-width: 650px) {
+  #chart-rows .chart-measure { grid-template-columns: minmax(0, 1fr) 6.2rem; }
+  .stages div { flex-basis: 145px; }
+}

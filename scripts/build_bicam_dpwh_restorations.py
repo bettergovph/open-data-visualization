@@ -1,0 +1,103 @@
+"""Publish the House-added DPWH projects that the Senate cut or reduced."""
+
+import argparse
+import csv
+import io
+import json
+from pathlib import Path
+from zipfile import ZipFile
+
+OUTPUT = Path(__file__).resolve().parents[1] / "static/nep-preview/bicam-dpwh-restorations.json"
+DEPARTMENT = "department-of-public-works-and-highways"
+APPROVED = {"decided", "carried_over"}
+REVISIONS = ("amounts_built_at", "last_decision_at")
+
+
+def read_json(path):
+    return json.loads(path.read_bytes())
+
+
+def read_projects(path):
+    with ZipFile(path) as archive:
+        entry, = [name for name in archive.namelist() if name.endswith("-projects.csv")]
+        with io.TextIOWrapper(archive.open(entry), encoding="utf-8-sig", newline="") as stream:
+            return [
+                row for row in csv.DictReader(stream)
+                if row["program"] == "dpwh" and row["inserted_by_house"] == "True"
+            ]
+
+
+def collect_pages(pages):
+    total = pages[0]["data"]["items"]["total"]
+    version = tuple(pages[0]["meta"][key] for key in REVISIONS)
+    rows = {}
+    offset = 0
+    for page in pages:
+        assert tuple(page["meta"][key] for key in REVISIONS) == version
+        assert page["data"]["items"]["offset"] == offset
+        assert page["data"]["items"]["total"] == total
+        for row in page["data"]["rows"]:
+            assert row["id"] not in rows
+            rows[row["id"]] = row
+        offset = len(rows)
+    assert not pages[-1].get("next_cursor")
+    assert offset == total
+    return rows
+
+
+def build(archive, comparison_dir, index_path, approved_paths):
+    all_house_added = read_projects(archive)
+    reduced = [
+        row for row in all_house_added
+        if int(row["senate_php"] or 0) < int(row["house_php"] or 0)
+    ]
+    baseline = collect_pages([read_json(path) for path in sorted(comparison_dir.glob("*.json"))])
+    approved_pages = [read_json(path) for path in approved_paths]
+    approved = collect_pages(approved_pages)
+    index = read_json(index_path)
+    assert approved_pages[0]["data"]["id"] == DEPARTMENT
+    assert all(approved_pages[0]["meta"][key] == index["meta"][key] for key in REVISIONS)
+    department = next(entry for entry in index["data"]["departments"] if entry["id"] == DEPARTMENT)
+
+    rows = []
+    decisions = {}
+    for source in reduced:
+        id = "dpwh:" + source["id"]
+        bicam = baseline[id]
+        house = int(source["house_php"])
+        senate = int(source["senate_php"] or 0)
+        assert not source["nep_php"] and bicam["nep_php"] == 0
+        assert bicam["house_php"] == house and bicam["senate_php"] == senate
+        _, program, subprogram, *_ = bicam["headings"]
+        rows.append({
+            "id": id, "title": bicam["title"], "region": bicam["region"], "office": bicam["office"],
+            "program": program, "subprogram": subprogram, "house_php": house, "senate_php": senate,
+            "house_url": source["house_pdf_url"], "senate_url": source["senate_pdf_url"],
+        })
+        if id in approved:
+            decision = approved[id]
+            assert decision["status"] in APPROVED and decision["approved"]
+            assert decision["house_php"] == house and decision["senate_php"] == senate
+            decisions[id] = {key: decision[key] for key in ("status", "bicam_php", "approved_at")}
+
+    assert len(rows) == len({row["id"] for row in rows})
+    assert rows and len(all_house_added) >= len(rows)
+    return {
+        "meta": {**{key: index["meta"][key] for key in REVISIONS},
+                 "notice": index["meta"]["notice"], "fiscal_year": 2027},
+        "department": {key: department[key] for key in
+                       ("house_php", "senate_php", "bicam_php", "posting_delayed", "api_url", "url")},
+        "house_added_count": len(all_house_added), "rows": rows, "decisions": decisions,
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path, help="BetterGov Senate third-reading dataset ZIP")
+    parser.add_argument("comparison_dir", type=Path, help="All saved BetterGov DPWH comparison API pages")
+    parser.add_argument("bicam_index", type=Path, help="Bicam summary API response")
+    parser.add_argument("approved_pages", nargs="+", type=Path, help="Complete decided=true DPWH pages, in order")
+    args = parser.parse_args()
+    payload = build(args.archive, args.comparison_dir, args.bicam_index, args.approved_pages)
+    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"{len(payload['rows']):,} cut or reduced; {len(payload['decisions']):,} posted bicam amounts.")

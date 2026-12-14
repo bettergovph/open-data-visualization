@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>DPWH projects cut by the Senate and reconsidered in bicam · BetterGov Research</title>
+  <link rel="stylesheet" href="senate-floor-proposals.css?v=8c53271c4dcc">
+  <link rel="stylesheet" href="bicam-dpwh-restorations.css?v=a505e27814a7">
+  <script defer src="bicam-dpwh-restorations.js?v=07e8ae442599"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="./" aria-label="BetterGov Research home">BetterGov <span>Research</span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">FY2027 GENERAL APPROPRIATIONS BILL · HB 10858</p>
+      <h1 id="page-title">What did bicam restore?</h1>
+      <p class="lead">Track DPWH projects the House added, the Senate cut or reduced, and the bicameral conference raised again.</p>
+      <p id="load-status" role="status">Loading the project comparison…</p>
+      <noscript><p>JavaScript is required to browse the bicam comparison.</p></noscript>
+    </section>
+    <div id="explorer" data-source="bicam-dpwh-restorations.json?v=e4def0f52101" hidden>
+      <section class="panel" aria-labelledby="status-title">
+        <div class="section-heading">
+          <h2 id="status-title">DPWH posting status</h2>
+          <button type="button" class="button" id="refresh">Refresh from BetterGov</button>
+        </div>
+        <p id="refresh-status" role="status" hidden></p>
+        <p class="date-note" id="decision-date"></p>
+        <div id="posting-note" class="scope" role="status"></div>
+        <dl class="facts stages" aria-label="Tracked projects by budget stage">
+          <div><dt>House version</dt><dd id="total-house"></dd><small id="total-projects"></small></div>
+          <div><dt>Senate third reading</dt><dd id="total-senate"></dd><small id="total-cut"></small></div>
+          <div><dt>Posted bicam increases</dt><dd id="total-restored"></dd><small id="total-posted"></small></div>
+          <div><dt>Awaiting a posted amount</dt><dd id="total-pending"></dd><small id="pending-value"></small></div>
+        </dl>
+        <p class="department-note" id="department-note"></p>
+      </section>
+      <section class="panel" id="amount-chart" aria-labelledby="chart-title">
+        <h2 id="chart-title">Where the Senate cut and bicam raised</h2>
+        <p class="muted chart-blurb">Choose a region to open its projects. The red bars show posted increases above the Senate amount.</p>
+        <div class="chart-legend">
+          <span><i class="swatch senate-cut-fill"></i> Senate cuts</span>
+          <span class="rebound-label"><i class="swatch rebound-fill"></i> Posted bicam increases</span>
+        </div>
+        <div id="chart-rows" aria-label="Senate cuts and posted bicam increases by region"></div>
+      </section>
+      <section class="panel" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <h2 id="projects-title">Project drill-down</h2>
+        </div>
+        <div class="controls">
+          <label class="project-search" for="query">Search projects
+            <input id="query" type="search" placeholder="Title, office, program or project ID" autocomplete="off">
+          </label>
+          <label for="region">Region<select id="region"><option value="">All regions</option></select></label>
+          <label for="disposition">Bicam outcome
+            <select id="disposition">
+              <option value="">All outcomes</option>
+              <option value="raised">Raised above Senate</option>
+              <option value="partly-restored">Partly restored</option>
+              <option value="house-restored">Restored to House amount</option>
+              <option value="above-house">Above House amount</option>
+              <option value="unchanged">No change from Senate</option>
+              <option value="reduced">Below Senate</option>
+              <option value="pending">Awaiting posting</option>
+            </select>
+          </label>
+          <label for="sort">Sort by
+            <select id="sort">
+              <option value="increase">Bicam increase, largest first</option>
+              <option value="cut">Senate cut, largest first</option>
+              <option value="house">House amount, largest first</option>
+              <option value="title">Project title</option>
+            </select>
+          </label>
+        </div>
+        <p class="result-status" id="project-status" role="status"></p>
+        <div class="table-wrap" id="project-table">
+          <table>
+            <thead>
+              <tr><th scope="col">Project</th><th scope="col" class="amount">House</th><th scope="col" class="amount">Senate</th><th scope="col" class="amount">Posted bicam</th><th scope="col" class="amount">Bicam vs Senate</th><th scope="col">Outcome</th><th scope="col">Sources</th></tr>
+            </thead>
+            <tbody id="project-rows"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="pagination" hidden>
+          <button class="button" type="button" id="previous-page">Previous</button>
+          <span id="page-number"></span>
+          <button class="button" type="button" id="next-page">Next</button>
+        </div>
+      </section>
+      <section class="methods" aria-labelledby="method-title">
+        <h2 id="method-title">Which projects are included?</h2>
+        <p>BetterGov’s Senate third-reading dataset identifies House additions as projects without a matching National Expenditure Program (NEP) line. This page selects the DPWH additions whose Senate amount was lower than the House amount, including projects cut to zero. A bicam amount counts only after BetterGov posts it as decided or carried over. Bicam figures can change until the conference report is signed and both chambers ratify it.</p>
+      </section>
+    </div>
+    <footer>
+      <a href="https://budget.bettergov.ph/bicam/2027/d/department-of-public-works-and-highways">BetterGov Live Bicam · DPWH</a>
+      <a href="https://budget.bettergov.ph/senate/2027/data">Senate third-reading data</a>
+      <a href="https://www.youtube.com/watch?v=4dN3u3TRew8">December 14 bicam proceedings</a>
+      <a href="senate-floor-proposals.html">Senate floor proposal explorer</a>
+    </footer>
+  </main>
+</body>
+</html>
