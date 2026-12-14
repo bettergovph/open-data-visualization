@@ -5,13 +5,16 @@ import csv
 import json
 from pathlib import Path
 import re
+import unicodedata
 
 OUTPUT = Path(__file__).resolve().parents[1] / "static/nep-preview/senate-floor-proposals.json"
 VIDEO = "https://www.youtube.com/watch?v=J-8Eyf5XKNQ"
+REGISTER = "https://laging.pasulong.cc/budget-2027/data/senate_amendments_s28.csv"
+REGISTER_PAGES = "https://laging.pasulong.cc/budget-2027/senators/"
 ROAD_TITLE = re.compile(r"\b(?:road|roads|rd|highway|bridge|paving|chainage|sta)\b", re.I)
 
 
-def build(directory):
+def build(directory, register_path):
     def read(name):
         with (directory / name).open(encoding="utf-8-sig", newline="") as stream:
             return list(csv.DictReader(stream))
@@ -160,25 +163,240 @@ def build(directory):
                                  "The fact sheet interprets the amount as ₱1.8 billion.")]),
     ]
 
-    used = {
-        project for proposal_ in proposals for row in proposal_["components"]
-        for project in row["candidate_ids"]
-    }
+    with register_path.open(encoding="utf-8-sig", newline="") as stream:
+        register = list(csv.DictReader(stream))
+    assert len(register) == len({row["id"] for row in register}) == 307
+    proposals = expand_register(proposals, register, source, component, proposal)
     keys = ("senate_id", "title", "senate_php", "region", "office", "program", "subprogram",
             "senate_pdf_page", "senate_pdf_url")
     projects = {
         key: {column: int(by_id[key][column]) if column in {"senate_php", "senate_pdf_page"}
               else by_id[key][column] for column in keys}
-        for key in sorted(used)
+        for key in sorted(by_id)
     }
     return {"fiscal_year": 2027, "floor_date": "2026-12-07", "senate_date": "2026-12-10",
             "cohort_count": len(source), "cohort_php": 51_231_452_540,
+            "register_count": len(register), "register_url": REGISTER,
             "proposals": proposals, "projects": projects}
+
+SENATORS = {
+    'Sherwin "Win" Gatchalian': ("gatchalian", "gatchalian-sherwin"),
+    "Raffy Tulfo": ("raffy-tulfo", "tulfo-raffy"),
+    "Migz Zubiri": ("zubiri", "zubiri-migz"),
+    "Chiz Escudero": ("escudero", "escudero-chiz"),
+    "Joel Villanueva": ("villanueva", "villanueva-joel"),
+    "Lito Lapid": ("lapid", "lapid-lito"),
+    "Mark Villar": ("mark-villar", "villar-mark"),
+    "Erwin Tulfo": ("erwin-tulfo", "tulfo-erwin"),
+    "JV Ejercito": ("ejercito", "ejercito-jv"),
+    "Imee Marcos": ("imee-marcos", "marcos-imee"),
+    "Tito Sotto III": ("sotto", "sotto-tito"),
+    "Camille Villar": ("camille-villar", "villar-camille"),
+    "Alan Peter Cayetano": ("alan-cayetano", "cayetano-alan-peter"),
+    "Pia Cayetano": ("pia-cayetano", "cayetano-pia"),
+    'Panfilo "Ping" Lacson': ("lacson", "lacson-panfilo"),
+    "Bam Aquino": ("bam-aquino", "aquino-bam"),
+    "Kiko Pangilinan": ("pangilinan", "pangilinan-kiko"),
+    "Loren Legarda": ("legarda", "legarda-loren"),
+    "Robin Padilla": ("padilla", "padilla-robin"),
+    "Risa Hontiveros": ("hontiveros", "hontiveros-risa"),
+    "Bong Go": ("bong-go", "go-bong"),
+    "Jinggoy Estrada": ("estrada", "estrada-jinggoy"),
+}
+
+REGISTER_LINKS = {
+    "96": ("network", "Program and location"),
+    "97": ("convergence", "Program and location"),
+    "98": ("flood", "Program and location"),
+    "102": ("bukidnon", "Floor-named area"),
+    "151": ("barangays", "No usable project criteria"),
+    "218": ("bypasses", "Floor-named program"),
+    "222": ("pampanga", "Location lead"),
+    "229": ("sorsogon", "Location lead"),
+    "237": ("infrastructure", "No usable project criteria"),
+    "253": ("alabang", "Related facility"),
+    "255": ("infrastructure", "No usable project criteria"),
+    "261": ("infrastructure", "Amount only"),
+    "271": ("region-ii", "Floor-named region and amount"),
+    "272": ("region-iv-a", "Floor-named region and amount"),
+    "273": ("region-i", "Floor-named region and amount"),
+    "290": ("lgu", "Amount only"),
+    "304": ("infrastructure", "Amount disputed"),
+}
+
+CRISIS_CENTERS = r"\bwom[ae]n\b.*\bcrisis center\b"
+TITLE_LINKS = {
+    "107": ("bukidnon state university", "Related institution",
+            "The university is named on the floor and in these two DPWH titles. "
+            "The floor request was for the university’s own budget, and its scope and amount differ."),
+    "204": (r"\bclassrooms?\b", "Related facility type",
+            "The DPWH title explicitly mentions classrooms. Go’s request was under DepEd and did not name the school."),
+    "210": (r"\bevacuation center\b", "Related facility type",
+            "These DPWH lines mention evacuation centers. Go’s request named a separate DILG program and no project sites."),
+    "217": (CRISIS_CENTERS, "Related facility type",
+            "The flagged DPWH titles mention women’s crisis centers. Villar’s DSWD request gives no location."),
+    "236": (CRISIS_CENTERS, "Related facility type",
+            "The flagged DPWH titles mention women’s crisis centers. The DSWD floor item gives no project location."),
+    "248": (CRISIS_CENTERS, "Related facility type",
+            "The flagged titles mention women’s crisis centers. The DSWD request gives no project location."),
+    "280": (r"\bup-pgh\b|\bphilippine general hospital\b", "Related institution",
+            "Both records mention PGH. The flagged line is building rehabilitation, and the floor item concerns "
+            "a broader UP package including PGH clinical services."),
+}
+
+SPECIFIC_NOTES = {
+    "6": ("Outside cohort", "This is a proposed DPWH reduction. The cohort covers Senate additions."),
+    "7": ("Outside cohort", "This is a proposed DPWH reduction. The cohort covers Senate additions."),
+    "38": ("Outside cohort", "The floor described restoring an existing foreign-assisted bridge line. "
+           "Neither the bridge title nor a matching flagged addition appears in this cohort."),
+    "39": ("Outside cohort", "The floor described restoring an existing foreign-assisted road line. "
+           "Neither the project title nor a matching flagged addition appears in this cohort."),
+    "100": ("Outside cohort", "The floor remarks describe earlier committee cuts. The cohort covers new Senate additions."),
+    "105": ("No title match", "The hospital in Maramag is named precisely. No flagged DPWH title identifies that hospital."),
+    "106": ("No title match", "No flagged DPWH title identifies the Northern Mindanao Medical Center project."),
+    "108": ("No title match", "No flagged DPWH title identifies Central Mindanao University."),
+    "109": ("No title match", "No flagged DPWH title identifies the requested UP Los Baños facilities."),
+    "162": ("No title match", "The flagged titles in the named places do not identify the proposed classrooms."),
+    "163": ("No title match", "A San Narciso, Zambales municipal building appears in the cohort. "
+            "The floor request named a health center there."),
+    "209": ("No title match", "No flagged DPWH project names Mati Airport."),
+    "226": ("Different appropriation", "This is the separate Sorsogon local-government assistance proposal. "
+            "See the DPWH request for the geographic comparison."),
+    "245": ("No title match", "A road in Del Carmen appears in the cohort. The floor item was for a Bahay Pag-asa facility."),
+    "249": ("Different appropriation", "The named ₱80 million Santa Maria hospital proposal can be traced in the "
+            "health-facility annex, outside the 1,062 flagged DPWH projects."),
+    "250": ("Different appropriation", "This is a Department of Agriculture farm-to-market road request. "
+            "No flagged DPWH title names that road. The timed floor transcript gives ₱50 million, "
+            "while the register CSV lists ₱80 million."),
+    "251": ("Different appropriation", "This is a Department of Agriculture farm-to-market road request. "
+            "No flagged DPWH title names that road."),
+    "252": ("No title match", "No flagged DPWH title identifies the home for the elderly in Argao."),
+    "254": ("Different appropriation", "This is a National Irrigation Administration item. "
+            "No flagged DPWH title identifies the Santa Rita site."),
+    "299": ("Different appropriation", "This is a National Irrigation Administration dam request. "
+            "No flagged DPWH title identifies Upper Gumain Dam."),
+    "307": ("Not considered", "The register notes that the submitted amendments were not considered. "
+            "It supplies no line items for comparison."),
+}
+
+
+def chart_amounts(floor_rows):
+    """Sum stated line items without counting package totals twice."""
+    scopes = {
+        "dpwh_increase": {"increase"},
+        "dpwh_with_restorations": {"increase", "restore"},
+    }
+    result = {}
+    for key, actions in scopes.items():
+        relevant = [
+            row for row in floor_rows
+            if row["action"] in actions
+            and row["counts_in_totals"] != "no (rollup)"
+            and (row["agency"] == "DPWH" or row["id"] in {"151", "222"})
+        ]
+        amounts = []
+        unresolved = 0
+        disputed = False
+        for row in relevant:
+            if row["id"] == "304":
+                disputed = True
+                unresolved += 1
+            elif not row["amount_php"]:
+                unresolved += 1
+            elif row["counts_in_totals"] == "yes":
+                amounts.append(int(row["amount_php"]))
+        result[key] = {"php": sum(amounts) if amounts else None,
+                       "items": len(relevant), "unresolved": unresolved, "disputed": disputed}
+    return result
+
+
+def expand_register(proposals, register, source, component, proposal):
+    def video(time):
+        return VIDEO + "&t=" + str(sum(int(v) * 60**i for i, v in enumerate(reversed(time.split(":"))))) + "s"
+
+    def plain(text):
+        return "".join(char for char in unicodedata.normalize("NFKD", text.casefold())
+                       if not unicodedata.combining(char))
+
+    existing = {row["id"]: row for row in proposals}
+    grouped = {name: [] for name in SENATORS}
+    for row in register:
+        grouped[row["senator"]].append(row)
+
+    expanded = []
+    for name, (slug, source_slug) in SENATORS.items():
+        floor_rows = grouped[name]
+        assert floor_rows
+        first = floor_rows[0]
+        record = existing.get(slug)
+        if record:
+            original = {row["id"]: row for row in record["components"]}
+        else:
+            record = proposal(slug, name, "Floor proposals", first["time"],
+                              "The floor items are listed below. Candidate links use only the flagged DPWH list.", [])
+            original = {}
+
+        reviewed = []
+        for floor in floor_rows:
+            floor_id = floor["id"]
+            amount = int(floor["amount_php"]) if floor["amount_php"] and floor_id != "307" else None
+            floor_time = floor["time"]
+            if floor_id == "250":
+                amount, floor_time = 50_000_000, "04:09:58"
+            if floor_id in REGISTER_LINKS:
+                component_id, signal = REGISTER_LINKS[floor_id]
+                row = original.pop(component_id)
+            elif floor_id in TITLE_LINKS:
+                phrase, signal, note = TITLE_LINKS[floor_id]
+                row = component("amendment-" + floor_id, floor["item"], amount, note=note,
+                                candidates=[row for row in source if re.search(phrase, plain(row["title"]))])
+            else:
+                signal, note = SPECIFIC_NOTES.get(floor_id, (
+                    "Outside cohort",
+                    "The register does not identify a project or a usable filter in the flagged DPWH list for this item.",
+                ))
+                row = component("amendment-" + floor_id, floor["item"], amount, note=note)
+            row.update(agency=floor["agency"], action=floor["action"], floor_url=video(floor_time),
+                       floor_time=floor_time, signal=signal, register_id=floor_id)
+            reviewed.append(row)
+
+        for row in original.values():
+            if slug == "villanueva":
+                row.update(agency="DPWH", action="Increase", signal="Floor-named region",
+                           floor_url=record["floor_url"], floor_time=record["floor_time"])
+            elif slug == "zubiri":
+                row.update(agency="DPWH", action="Increase", signal="Floor-named area",
+                           floor_url=record["floor_url"], floor_time=record["floor_time"])
+            elif slug == "ejercito":
+                row.update(agency="DPWH", action="Agency submission", signal="Amount only",
+                           floor_url=record["floor_url"], floor_time=record["floor_time"])
+            else:
+                raise ValueError(f"Unmapped component for {slug}: {row['id']}")
+            row["register_id"] = None
+            reviewed.append(row)
+        featured = {row["id"] for row in existing.get(slug, {}).get("components", [])}
+        reviewed.sort(key=lambda row: row["id"] not in featured)
+        record["components"] = reviewed
+        record["register_url"] = REGISTER_PAGES + source_slug + ".html"
+        record["register_count"] = len(floor_rows)
+        record["charted_amounts"] = chart_amounts(floor_rows)
+        supplemental_dpwh = [row for row in reviewed
+                             if row["register_id"] is None and row["agency"] == "DPWH"
+                             and row["action"] == "Increase"]
+        if supplemental_dpwh and all(row["agency"] != "DPWH" for row in floor_rows):
+            # Villanueva described one proposal spanning several regions.
+            for chart in record["charted_amounts"].values():
+                chart["items"] += 1
+                chart["unresolved"] += 1
+        expanded.append(record)
+    assert sum(row["register_count"] for row in expanded) == len(register)
+    return expanded
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("analysis_dir", type=Path, help="Folder holding the FY2027 NEP analysis CSVs")
+    parser.add_argument("floor_register", type=Path, help=f"CSV from {REGISTER}")
     args = parser.parse_args()
-    OUTPUT.write_text(json.dumps(build(args.analysis_dir), ensure_ascii=False, separators=(",", ":")) + "\n",
+    OUTPUT.write_text(json.dumps(build(args.analysis_dir, args.floor_register), ensure_ascii=False, separators=(",", ":")) + "\n",
                       encoding="utf-8")

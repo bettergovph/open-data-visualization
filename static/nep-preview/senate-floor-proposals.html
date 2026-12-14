@@ -18,25 +18,49 @@
     <section class="intro" aria-labelledby="page-title">
       <p class="eyebrow">FY2027 GENERAL APPROPRIATIONS BILL · HB 10858</p>
       <h1 id="page-title">Senate floor proposals</h1>
-      <p class="lead">Compare what was proposed on the Senate floor with possible project matches in the third-reading DPWH annex.</p>
+      <p class="lead">Browse the December 7 floor register and trace possible project matches in the third-reading DPWH annex.</p>
       <dl class="facts">
         <div><dt>Floor amendments</dt><dd>December 7, 2026</dd></div>
         <div><dt>Senate third reading</dt><dd>December 10, 2026</dd></div>
         <div><dt>Flagged DPWH cohort</dt><dd id="cohort">1,062 projects</dd></div>
+        <div><dt>Floor register</dt><dd id="register-count">307 items</dd></div>
       </dl>
       <div class="scope">
         <strong>How to read the matches</strong>
-        <p>Every candidate comes from BetterGov’s 1,062 Senate-added DPWH projects flagged as pending supporting documents. A candidate may fit a named region, program, title or amount. These screens do not establish authorship. The same project can appear under multiple proposals.</p>
+        <p>Every candidate comes from BetterGov’s 1,062 Senate-added DPWH projects flagged as pending supporting documents. Select a floor item to see why it may connect to a project. A regional lead or a shared facility is weaker than a project title and amount match. Projects may appear under several floor items.</p>
       </div>
     </section>
     <p id="load-status" role="status">Loading floor proposals…</p>
     <noscript><p>JavaScript is required to browse the proposal and project lists.</p></noscript>
+    <section class="amount-chart" id="amount-chart" aria-labelledby="amount-chart-title" hidden>
+      <div class="chart-heading">
+        <div>
+          <h2 id="amount-chart-title">Floor amounts and flagged DPWH projects</h2>
+          <p>Choose a senator to open the floor items and project drill-down.</p>
+        </div>
+        <label for="amount-scope">Floor amounts to compare
+          <select id="amount-scope">
+            <option value="dpwh_increase">DPWH increases</option>
+            <option value="dpwh_with_restorations">DPWH increases and restorations</option>
+          </select>
+        </label>
+      </div>
+      <div id="cohort-bar" class="cohort-bar"></div>
+      <div class="chart-legend">
+        <span><i class="swatch floor-fill"></i> Amounts stated on the floor</span>
+        <span><i class="swatch candidate-fill"></i> Value of flagged candidate projects</span>
+      </div>
+      <p class="chart-note">The green bars show search results, including broad region and program matches. Each project counts once per senator and may appear under several senators. The ₱22.8B DPWH agency request is separate from Ejercito’s ₱1.9B floor proposal.</p>
+      <div id="amount-rows" class="amount-rows" role="group" aria-label="Amounts by senator"></div>
+      <p id="amount-chart-note" class="chart-note"></p>
+    </section>
     <div class="explorer" id="explorer" hidden>
       <aside class="directory" aria-labelledby="directory-title">
         <h2 id="directory-title">Floor proposals</h2>
         <label for="proposal-search">Find a senator or proposal</label>
         <input type="search" id="proposal-search" autocomplete="off">
         <div id="proposal-list" class="proposal-list"></div>
+        <a class="unlinked-control" id="unlinked-control" href="#unlinked"></a>
         <p id="directory-empty" hidden>No proposals match your search.</p>
       </aside>
 
@@ -46,15 +70,26 @@
             <p class="speaker" id="speaker"></p>
             <h2 id="proposal-title"></h2>
           </div>
-          <a class="source-link" id="floor-source" target="_blank" rel="noopener">Watch floor remarks</a>
+          <div class="proposal-sources">
+            <a class="source-link" id="floor-source" target="_blank" rel="noopener">Watch floor remarks</a>
+            <a class="source-link" id="register-source" target="_blank" rel="noopener">Senator’s floor record</a>
+          </div>
         </div>
         <p id="proposal-note" class="proposal-note"></p>
 
-        <section class="breakdown" aria-labelledby="breakdown-title">
-          <h3 id="breakdown-title">Proposal breakdown</h3>
+        <section class="breakdown" id="breakdown" aria-labelledby="breakdown-title">
+          <div class="breakdown-heading">
+            <h3 id="breakdown-title">Floor items</h3>
+            <label for="components-filter">Show
+              <select id="components-filter">
+                <option value="all">All floor items</option>
+                <option value="matches">Items with project candidates</option>
+              </select>
+            </label>
+          </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th scope="col">Component</th><th scope="col" class="amount">Floor amount</th><th scope="col" class="amount">Candidate projects</th></tr></thead>
+              <thead><tr><th scope="col">Item and agency</th><th scope="col" class="amount">Floor amount</th><th scope="col">Match basis</th><th scope="col" class="amount">Projects</th></tr></thead>
               <tbody id="components"></tbody>
             </table>
           </div>
@@ -63,6 +98,7 @@
         <section class="project-browser" id="project-browser" aria-labelledby="projects-title">
           <h3 id="projects-title"></h3>
           <p id="component-note"></p>
+          <a class="source-link item-source" id="item-source" target="_blank" rel="noopener"></a>
           <div id="project-controls" class="controls">
             <label id="view-label" for="project-view" hidden>Project view
               <select id="project-view">
@@ -97,10 +133,11 @@
       </article>
     </div>
     <footer>
+      <p class="source-credit">Floor register by the Office of Rep. Antonio L. Tinio. Project matching and exact-fit comparisons by BetterGov Research using the BetterGov Budget flagged DPWH list.</p>
       <a href="https://budget.bettergov.ph/senate/2027/red-flags">BetterGov flagged projects</a>
       <a href="https://budget-assets.bettergov.ph/senate/2027/pdf/senate-r3-annex-a5.pdf">Senate DPWH Annex A-5</a>
       <a href="https://www.youtube.com/watch?v=J-8Eyf5XKNQ">December 7 floor proceedings</a>
-      <a href="https://laging.pasulong.cc/budget-2027/senators-dpwh-lump-sums.html">DPWH floor proposal fact sheet</a>
+      <a href="https://laging.pasulong.cc/budget-2027/senate-amendments-2026.html">307-entry floor register</a>
     </footer>
   </main>
 </body>
