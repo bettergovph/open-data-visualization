@@ -378,7 +378,7 @@ async function start() {
     applyDecisions();
     get("load-status").hidden = true;
     get("explorer").hidden = false;
-    if (["#amount-chart", "#projects", "#health-decisions", "#budget-reversals"].includes(location.hash)) {
+    if (["#amount-chart", "#projects", "#health-decisions", "#budget-reversals", "#decision-highlights"].includes(location.hash)) {
       get(location.hash.slice(1)).scrollIntoView();
     }
     startReversals();
