@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>DPWH projects cut by the Senate and reconsidered in bicam · BetterGov Research</title>
+  <title>FY2027 budget reversals in bicam · BetterGov Research</title>
   <link rel="stylesheet" href="senate-floor-proposals.css?v=8c53271c4dcc">
-  <link rel="stylesheet" href="bicam-dpwh-restorations.css?v=a505e27814a7">
-  <script defer src="bicam-dpwh-restorations.js?v=07e8ae442599"></script>
+  <link rel="stylesheet" href="bicam-dpwh-restorations.css?v=b0dae29c524e">
+  <script defer src="bicam-dpwh-restorations.js?v=f43cc48d0973"></script>
 </head>
 <body>
   <header class="masthead">
@@ -18,8 +18,8 @@
   <main class="shell">
     <section class="intro" aria-labelledby="page-title">
       <p class="eyebrow">FY2027 GENERAL APPROPRIATIONS BILL · HB 10858</p>
-      <h1 id="page-title">What did bicam restore?</h1>
-      <p class="lead">Track DPWH projects the House added, the Senate cut or reduced, and the bicameral conference raised again.</p>
+      <h1 id="page-title">What did bicam reverse?</h1>
+      <p class="lead">See which Senate changes bicam reversed across the budget, and track House-added DPWH projects the Senate cut.</p>
       <p id="load-status" role="status">Loading the project comparison…</p>
       <noscript><p>JavaScript is required to browse the bicam comparison.</p></noscript>
     </section>
@@ -39,6 +39,63 @@
           <div><dt>Awaiting a posted amount</dt><dd id="total-pending"></dd><small id="pending-value"></small></div>
         </dl>
         <p class="department-note" id="department-note"></p>
+      </section>
+      <section class="panel" id="health-decisions" aria-labelledby="health-decisions-title">
+        <h2 id="health-decisions-title">Related bicam decisions on health funding</h2>
+        <p class="muted chart-blurb">Posted decisions on December 14. These health allocations sit outside the DPWH project totals above.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Program</th><th scope="col" class="amount">House</th><th scope="col" class="amount">Senate</th><th scope="col" class="amount">Posted bicam</th><th scope="col" class="amount">Bicam vs Senate</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://budget.bettergov.ph/bicam/2027/d/budgetary-support-to-government-corporations?item=ib%3A547%3A39%3A2">PhilHealth budgetary support</a></th><td class="amount">₱74.449B</td><td class="amount">₱94.349B</td><td class="amount">₱77.340B</td><td class="amount">−₱17.009B</td></tr>
+              <tr><th scope="row"><a href="https://budget.bettergov.ph/bicam/2027/d/department-of-health?item=ia%3A1079%3A13%3A2">Medical Assistance Program (MAIFIP / MAP)</a></th><td class="amount">₱48.204B</td><td class="amount">₱20.575B</td><td class="amount">₱40.369B</td><td class="amount">+₱19.794B</td></tr>
+              <tr><th scope="row"><a href="https://budget.bettergov.ph/bicam/2027/d/department-of-health?item=s%3A3498896157">Zero balance billing in LGU hospitals</a></th><td class="amount">₱0</td><td class="amount">₱1.000B</td><td class="amount">₱11.439B</td><td class="amount">+₱10.439B</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted chart-blurb">PhilHealth includes ₱32.29M in special purpose insurance coverage. The medical assistance figure excludes the separate zero balance billing line shown here.</p>
+      </section>
+      <section class="panel" id="budget-reversals" data-source="bicam-budget-reversals.json?v=73b64f0d2b11" aria-labelledby="reversals-title">
+        <h2 id="reversals-title">Budget-wide reversals</h2>
+        <p class="muted chart-blurb">Compare House, Senate and posted bicam amounts across departments. The list includes both directions of reversal.</p>
+        <p class="date-note" id="reversal-snapshot"></p>
+        <p class="reversal-summary" id="reversal-summary"></p>
+        <div class="controls">
+          <label class="project-search" for="reversal-query">Search budget lines
+            <input id="reversal-query" type="search" placeholder="Program, agency or budget line" autocomplete="off">
+          </label>
+          <label for="reversal-direction">Direction
+            <select id="reversal-direction">
+              <option value="">Both directions</option>
+              <option value="up">Senate cut, bicam raised</option>
+              <option value="down">Senate raised, bicam cut</option>
+            </select>
+          </label>
+          <label for="reversal-status">Posting status
+            <select id="reversal-status">
+              <option value="decided">Posted decisions</option>
+              <option value="carried_over">Posted carryovers</option>
+              <option value="">Decisions and carryovers</option>
+            </select>
+          </label>
+        </div>
+        <p class="result-status" id="reversal-feedback" role="status">Loading budget-wide reversals…</p>
+        <div class="table-wrap" id="reversal-table" hidden>
+          <table>
+            <thead>
+              <tr><th scope="col">Budget line</th><th scope="col" class="amount">House</th><th scope="col" class="amount">Senate</th><th scope="col" class="amount">Posted bicam</th><th scope="col" class="amount">Bicam vs Senate</th><th scope="col">Direction and status</th></tr>
+            </thead>
+            <tbody id="reversal-rows"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="reversal-pagination" hidden>
+          <button type="button" class="button" id="reversal-previous">Previous</button>
+          <span id="reversal-page-number"></span>
+          <button type="button" class="button" id="reversal-next">Next</button>
+        </div>
+        <p class="muted chart-blurb">Carryovers can appear while a department’s posting is delayed. This comparison excludes residual accounting lines and parent amounts set by their project lines.</p>
       </section>
       <section class="panel" id="amount-chart" aria-labelledby="chart-title">
         <h2 id="chart-title">Where the Senate cut and bicam raised</h2>

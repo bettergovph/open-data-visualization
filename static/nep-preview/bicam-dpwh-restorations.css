@@ -37,3 +37,12 @@
   #chart-rows .chart-measure { grid-template-columns: minmax(0, 1fr) 6.2rem; }
   .stages div { flex-basis: 145px; }
 }
+#health-decisions .table-wrap { margin-top: 9px; }
+#health-decisions table { min-width: 555px; }
+#reversal-table table { min-width: 760px; }
+#reversal-table td:first-child { min-width: 215px; }
+#reversal-table td:last-child { min-width: 130px; }
+.reversal-line { font-weight: 650; color: var(--navy); }
+.reversal-details { display: block; margin-top: 4px; color: var(--muted); font-size: .75rem; }
+.reversal-summary { color: var(--navy); font-size: .9rem; font-weight: 650; }
+#reversal-table .decline { color: var(--senate-cut); }
