@@ -137,7 +137,7 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 20px; border-top: 1px solid #b
 .swatch { display: inline-block; width: 11px; height: 8px; margin-right: 4px; border-radius: 1px; }
 .floor-fill { background: var(--floor); }
 .candidate-fill { background: var(--candidate); }
-.amount-rows { max-height: 430px; overflow: auto; margin: 8px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.amount-rows { margin: 8px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .chart-row { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, 3fr); gap: 4px 14px; align-items: center; padding: 5px 3px; border-bottom: 1px solid #e6ecf2; }
 .chart-row:last-child { border-bottom: 0; }
 .chart-senator { justify-self: start; font-size: .83rem; font-weight: 740; text-align: left; }
