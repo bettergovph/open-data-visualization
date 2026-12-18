@@ -12,6 +12,66 @@
 }
 .panel h2 { font-size: clamp(1.2rem, 3vw, 1.55rem); letter-spacing: -.025em; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 7px 12px; flex-wrap: wrap; }
+.budget-path {
+  display: grid;
+  grid-template-columns: minmax(9.5rem, auto) minmax(0, 1fr) minmax(7.5rem, auto);
+  column-gap: 16px;
+  margin: 18px 0 12px;
+}
+.budget-path-axis {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+.budget-path-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  color: #536879;
+}
+.budget-path-stage { color: var(--navy); font-size: .9rem; font-weight: 650; }
+.budget-path-value { color: var(--navy); padding: 7px 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.budget-path-value small { display: block; color: var(--muted); font-size: .8rem; }
+.budget-path-cut { color: var(--senate-cut); }
+.budget-path-bicam { color: var(--rebound); }
+.budget-path-cut small, .budget-path-bicam small { color: inherit; }
+.budget-path-track {
+  position: relative;
+  align-self: stretch;
+  min-height: 22px;
+  background:
+    linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat,
+    linear-gradient(var(--line), var(--line)) 33.333% center / 1px 100% no-repeat,
+    linear-gradient(var(--line), var(--line)) 66.667% center / 1px 100% no-repeat;
+}
+.budget-path-bar, .budget-path-dot {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: currentColor;
+  border-radius: 999px;
+}
+.budget-path-bar { left: var(--from); right: calc(100% - var(--to)); height: 8px; }
+.budget-path-dot {
+  left: var(--end);
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--white);
+  transform: translate(-50%, -50%);
+}
+#dpwh-budget-path { margin-inline: 0; }
+#dpwh-project-check .table-wrap { margin-top: 9px; }
+@media (max-width: 650px) {
+  .budget-path { grid-template-columns: minmax(0, 1fr) auto; }
+  .budget-path-axis, .budget-path-track { grid-column: 1 / -1; }
+  .budget-path-row { padding-top: 8px; }
+  .budget-path-track { grid-row: 2; }
+  .budget-path-value { padding: 0; text-align: right; }
+}
 .button { background: var(--white); color: var(--blue); border: 1px solid #9db1c7; border-radius: 4px; padding: 5px 9px; font-size: .85rem; }
 .date-note, .muted, .department-note, #refresh-status { color: var(--muted); font-size: .87rem; }
 .date-note, #refresh-status, .department-note { margin: 7px 0; }
