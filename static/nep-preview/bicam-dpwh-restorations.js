@@ -291,77 +291,180 @@ async function refresh() {
 }
 
 
-const directionNames = { up: "Senate cut, bicam raised", down: "Senate raised, bicam cut" };
+const comparisonPatterns = {
+  up: "Senate cut, bicam raised",
+  down: "Senate raised, bicam cut",
+  senate: "Bicam kept Senate amount",
+  same: "All three amounts match",
+  other: "Other change",
+  incomplete: "No three-way comparison",
+};
 const reversalPageSize = 12;
+const hearingAgreements = new Set(["Agreed", "Amended", "House adopted", "Senate adopted"]);
+const comparisonSnapshots = new Map();
 
 function budgetLineName(row) {
   const headings = /^(?:Central Office|National Capital Region|Region [IVXLC]+\b|Operations$|REGULAR PROGRAMS$|PROJECT\(S\)$|Locally-Funded Project\(s\)$|MOOE$|CO$|PS$)/i;
   const relevant = row.headings.filter((heading) => !headings.test(heading));
-  const title = row.title || relevant.at(-1) || row.headings.at(-1) || row.agency;
-  return title;
+  return row.title || relevant.at(-1) || row.headings.at(-1) || row.agency;
 }
 
-function reversalTableRow(entry) {
-  const r = node("tr");
-  const title = node("td");
-  const link = externalLink(budgetLineName(entry), entry.department_url + "?item=" + encodeURIComponent(entry.id));
-  link.className = "reversal-line";
-  title.append(link, node("span", [entry.department, entry.agency, entry.class].filter(Boolean).join(" · "), "reversal-details"));
-  const status = node("td", directionNames[entry.direction], entry.direction === "up" ? "positive" : "decline");
-  const published = entry.status === "decided" ? "Posted decision" : "Carried over";
-  status.append(node("small", published + (entry.posting_delayed ? " · Department posting delayed" : ""), "project-meta"));
-  r.append(title, node("td", pesos(entry.house_php), "amount"),
-    node("td", pesos(entry.senate_php), "amount"), node("td", pesos(entry.bicam_php), "amount"),
-    node("td", signed(entry.bicam_php - entry.senate_php),
-      "amount " + (entry.direction === "up" ? "positive" : "decline")), status);
-  return r;
+function comparisonPattern(row) {
+  const { house_php: house, senate_php: senate, bicam_php: bicam } = row;
+  if (row.source_conflict || [house, senate, bicam].some((amount) => amount == null)
+      || (row.day && !hearingAgreements.has(row.status))) return "incomplete";
+  if (senate === bicam) return senate === house ? "same" : "senate";
+  if (senate < house && bicam > senate) return "up";
+  if (senate > house && bicam < senate) return "down";
+  return "other";
+}
+
+function comparisonAmount(label, amount, max, style, hearingAmount) {
+  const cell = node("div", undefined, "comparison-amount");
+  cell.append(node("span", label, "comparison-mobile-label"));
+  const value = node("strong", amount == null ? "—" : short(amount));
+  if (amount != null) value.title = pesos(amount);
+  cell.append(value);
+  if (amount == null && hearingAmount != null) {
+    const heard = node("small", short(hearingAmount) + " at hearing", "comparison-detail");
+    heard.title = pesos(hearingAmount);
+    cell.append(heard);
+  }
+  if (amount > 0) {
+    const bar = node("span", undefined, "comparison-bar " + style);
+    bar.setAttribute("aria-hidden", "true");
+    bar.style.width = (100 * amount / max) + "%";
+    cell.append(bar);
+  }
+  return cell;
+}
+
+function comparisonRow(row) {
+  const hearing = Boolean(row.day);
+  const title = hearing ? row.title : budgetLineName(row);
+  const source = hearing ? row.links[0]?.[1]
+    : row.department_url + (row.source_conflict ? "" : "?item=" + encodeURIComponent(row.id));
+  const result = node("li", undefined, "comparison-row");
+  const description = node("div", undefined, "comparison-label");
+  description.append(source ? externalLink(title, source) : node("strong", title));
+  const detail = hearing ? [row.agency, "Dec " + row.day, row.kind, row.status]
+    : [row.department, row.agency, row.class, row.status === "decided" ? "Posted decision" : "Posted carryover"];
+  if (row.source_conflict) detail.push("Conflicting BetterGov ID");
+  if (row.posting_delayed) detail.push("Department posting delayed");
+  description.append(node("small", detail.filter(Boolean).join(" · "), "comparison-detail"));
+  const pattern = comparisonPattern(row);
+  if (pattern !== "incomplete") {
+    const outcome = comparisonPatterns[pattern] + (
+      (pattern === "up" || pattern === "down") && row.house_php === row.bicam_php ? " · Back to House amount" : ""
+    );
+    description.append(node("small", outcome, "comparison-detail comparison-" + pattern));
+  }
+  if (hearing) {
+    const sources = node("div", undefined, "comparison-links");
+    if (row.bill_source) sources.append(externalLink("Bill source", row.bill_source));
+    for (const [label, url] of row.links) sources.append(externalLink(label, url));
+    description.append(sources);
+  }
+  const {house_php: house, senate_php: senate, bicam_php: bicam} = row;
+  const max = Math.max(1, house ?? 0, senate ?? 0, bicam ?? 0);
+  result.append(description,
+    comparisonAmount("House HGAB", house, max, "comparison-house", row.hearing_house_php),
+    comparisonAmount("Senate GAB", senate, max, "comparison-senate", row.hearing_senate_php),
+    comparisonAmount("Bicam", bicam, max, "comparison-bicam"));
+  return result;
 }
 
 function renderReversals() {
   const direction = get("reversal-direction").value;
-  const status = get("reversal-status").value;
   const query = normalize(get("reversal-query").value.trim());
-  const filtered = reversalRows.filter((row) =>
-    (!direction || row.direction === direction) &&
-    (!status || row.status === status) &&
-    (!query || normalize([row.department, row.agency, row.title, ...row.headings].join(" ")).includes(query))
-  );
+  const kind = get("reversal-kind-control").hidden ? "" : get("reversal-kind").value;
+  const searched = reversalRows.filter((row) => {
+    const type = row.kind === "Agency" || row.kind === "Item" ? row.kind : "policy";
+    return (!kind || kind === type) && (
+      !query || normalize([row.department, row.agency, row.title, row.kind, row.status, ...(row.headings ?? [])]
+        .join(" ")).includes(query)
+    );
+  });
+  const counts = Object.fromEntries(Object.keys(comparisonPatterns).map((key) => [key, 0]));
+  for (const row of searched) counts[comparisonPattern(row)] += 1;
+  const total = Math.max(1, searched.length);
+  get("reversal-summary").replaceChildren(...Object.entries(comparisonPatterns).map(([key, label]) => {
+    const button = node("button", undefined, "comparison-pattern comparison-" + key);
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(direction === key));
+    button.style.setProperty("--share", (100 * counts[key] / total) + "%");
+    button.append(node("span", label), node("strong", number.format(counts[key])));
+    button.addEventListener("click", () => {
+      get("reversal-direction").value = direction === key ? "" : key;
+      reversalPage = 0;
+      renderReversals();
+      get("reversal-summary").children[Object.keys(comparisonPatterns).indexOf(key)].focus();
+    });
+    return button;
+  }));
+  const filtered = direction ? searched.filter((row) => comparisonPattern(row) === direction) : searched;
   const pages = Math.ceil(filtered.length / reversalPageSize);
   reversalPage = Math.min(reversalPage, Math.max(0, pages - 1));
   const shown = filtered.slice(reversalPage * reversalPageSize, (reversalPage + 1) * reversalPageSize);
   get("reversal-feedback").textContent = filtered.length
-    ? number.format(filtered.length) + (filtered.length === 1 ? " budget line" : " budget lines")
-    : "No reversals match these filters.";
-  get("reversal-rows").replaceChildren(...shown.map(reversalTableRow));
+    ? number.format(filtered.length) + (filtered.length === 1 ? " item" : " items")
+    : "No items match these filters.";
+  get("reversal-rows").replaceChildren(...shown.map(comparisonRow));
   get("reversal-table").hidden = !shown.length;
+  get("reversal-legend").hidden = !shown.length;
   get("reversal-pagination").hidden = pages <= 1;
   get("reversal-previous").disabled = reversalPage === 0;
   get("reversal-next").disabled = reversalPage + 1 >= pages;
   get("reversal-page-number").textContent = "Page " + (reversalPage + 1) + " of " + pages;
 }
 
-async function startReversals() {
+async function loadComparison() {
+  const source = get("reversal-source").value;
+  const key = source === "hearings" ? "hearings" : "posted";
+  get("reversal-kind-control").hidden = key !== "hearings";
+  get("reversal-snapshot").textContent = "";
+  get("reversal-feedback").textContent = "Loading the bicam comparison…";
+  for (const id of ["reversal-table", "reversal-legend", "reversal-pagination", "reversal-summary"]) get(id).hidden = true;
+  reversalRows = [];
   try {
-    const snapshot = await json(get("budget-reversals").dataset.source);
-    reversalRows = snapshot.rows;
-    const named = reversalRows.filter(({ status }) => status === "decided");
-    const up = named.filter(({ direction }) => direction === "up").length;
-    const down = named.length - up;
-    get("reversal-snapshot").textContent = "BetterGov snapshot · " + date.format(new Date(snapshot.last_decision_at));
-    const summary = get("reversal-summary");
-    const upLabel = node("span", number.format(up) + " cut by Senate, raised by bicam", "positive");
-    const downLabel = node("span", number.format(down) + " raised by Senate, cut by bicam", "decline");
-    summary.replaceChildren(upLabel, document.createTextNode(" · "), downLabel,
-      document.createTextNode(" · " + number.format(reversalRows.length - named.length) + " carryovers available"));
-    const reset = () => { reversalPage = 0; renderReversals(); };
-    get("reversal-query").addEventListener("input", reset);
-    for (const id of ["reversal-direction", "reversal-status"]) get(id).addEventListener("change", reset);
-    get("reversal-previous").addEventListener("click", () => { reversalPage -= 1; renderReversals(); });
-    get("reversal-next").addEventListener("click", () => { reversalPage += 1; renderReversals(); });
+    if (!comparisonSnapshots.has(key)) {
+      const url = get("budget-reversals").dataset[key];
+      comparisonSnapshots.set(key, json(url).catch((error) => {
+        comparisonSnapshots.delete(key);
+        throw error;
+      }));
+    }
+    const snapshot = await comparisonSnapshots.get(key);
+    if (source !== get("reversal-source").value) return;
+    reversalRows = key === "hearings" ? snapshot.rows : snapshot.rows.filter((row) => row.status === source);
+    get("reversal-snapshot").textContent = key === "hearings"
+      ? "December 12–14 hearings · " + number.format(reversalRows.filter((row) => row.bill_source).length)
+        + " items matched to both published bills"
+      : "BetterGov snapshot · " + date.format(new Date(snapshot.last_decision_at));
+    reversalPage = 0;
+    get("reversal-summary").hidden = false;
     renderReversals();
   } catch {
-    get("reversal-feedback").textContent = "Could not load the budget-wide snapshot. Reload to try again.";
+    if (source === get("reversal-source").value) {
+      get("reversal-feedback").textContent = "Could not load this comparison. Switch records or reload to retry.";
+    }
   }
+}
+
+function startReversals() {
+  const direction = get("reversal-direction");
+  direction.append(...Object.entries(comparisonPatterns).map(([key, label]) => new Option(label, key)));
+  const reset = () => {
+    reversalPage = 0;
+    if (!get("reversal-summary").hidden) renderReversals();
+  };
+  get("reversal-query").addEventListener("input", reset);
+  direction.addEventListener("change", reset);
+  get("reversal-kind").addEventListener("change", reset);
+  get("reversal-source").addEventListener("change", loadComparison);
+  get("reversal-previous").addEventListener("click", () => { reversalPage -= 1; renderReversals(); });
+  get("reversal-next").addEventListener("click", () => { reversalPage += 1; renderReversals(); });
+  loadComparison();
 }
 
 async function start() {
@@ -381,7 +484,6 @@ async function start() {
     if (["#amount-chart", "#projects", "#health-decisions", "#budget-reversals", "#decision-highlights"].includes(location.hash)) {
       get(location.hash.slice(1)).scrollIntoView();
     }
-    startReversals();
     get("refresh").addEventListener("click", refresh);
     get("query").addEventListener("input", resetPage);
     for (const id of ["region", "disposition", "sort"]) get(id).addEventListener("change", resetPage);
@@ -393,4 +495,5 @@ async function start() {
   }
 }
 
+startReversals();
 start();

@@ -1,6 +1,7 @@
 """Build the posted House–Senate–bicam budget reversal snapshot."""
 
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 
@@ -9,7 +10,21 @@ from build_bicam_dpwh_restorations import APPROVED, REVISIONS, collect_pages, re
 OUTPUT = Path(__file__).resolve().parents[1] / "static/nep-preview/bicam-budget-reversals.json"
 
 
-def build(directory):
+def all_page_rows(pages):
+    rows = []
+    total = pages[0]["data"]["items"]["total"]
+    revision = tuple(pages[0]["meta"][key] for key in REVISIONS)
+    for page in pages:
+        items = page["data"]["items"]
+        assert tuple(page["meta"][key] for key in REVISIONS) == revision
+        assert items["total"] == total and items["offset"] == len(rows)
+        assert items["returned"] == len(page["data"]["rows"])
+        rows.extend(page["data"]["rows"])
+    assert len(rows) == total and not pages[-1].get("next_cursor")
+    return rows
+
+
+def build(directory, *, include_all=False):
     index = read_json(directory / "index.json")
     end = read_json(directory / "index-end.json")
     assert all(index["meta"][key] == end["meta"][key] for key in REVISIONS)
@@ -23,24 +38,27 @@ def build(directory):
         pages = [read_json(path) for path in paths]
         assert all(page["data"]["id"] == dept["id"] for page in pages)
         assert all(pages[0]["meta"][key] == index["meta"][key] for key in REVISIONS)
-        for row in collect_pages(pages).values():
+        records = all_page_rows(pages) if include_all else collect_pages(pages).values()
+        id_counts = Counter(row["id"] for row in records)
+        for row in records:
             assert row["approved"] and row["status"] in APPROVED
             house, senate, bicam = (row[key] for key in ("house_php", "senate_php", "bicam_php"))
             if row.get("only_in") == "rest" or row.get("set_by_projects") or min(house, senate, bicam) < 0:
                 continue
             senate_move, bicam_move = senate - house, bicam - senate
-            if senate_move * bicam_move >= 0:
+            if not include_all and senate_move * bicam_move >= 0:
                 continue
             rows.append({
                 "id": row["id"], "department": dept["name"], "department_url": dept["url"],
                 "agency": row["agency"], "title": row.get("title"),
                 "headings": row["headings"], "class": row.get("expense_class"),
                 "house_php": house, "senate_php": senate, "bicam_php": bicam,
-                "direction": "up" if bicam_move > 0 else "down",
+                "direction": ("up" if bicam_move > 0 else "down") if senate_move * bicam_move < 0 else None,
                 "status": row["status"], "posting_delayed": dept["posting_delayed"],
                 "approved_at": row["approved_at"], "pdf_pages": row["pdf_pages"],
             })
-    assert len(rows) == len({(row["department_url"], row["id"]) for row in rows})
+            if id_counts[row["id"]] > 1:
+                rows[-1]["source_conflict"] = True
     rows.sort(key=lambda row: -abs(row["bicam_php"] - row["senate_php"]))
     return {"last_decision_at": index["meta"]["last_decision_at"], "rows": rows}
 

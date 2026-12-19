@@ -6,8 +6,8 @@
   <meta name="robots" content="noindex">
   <title>Why did the Senate give ground to the House in bicam? · BetterGov Research</title>
   <link rel="stylesheet" href="senate-floor-proposals.css?v=8c53271c4dcc">
-  <link rel="stylesheet" href="bicam-dpwh-restorations.css?v=b5fa57dea58d">
-  <script defer src="bicam-dpwh-restorations.js?v=adaa0e7238dd"></script>
+  <link rel="stylesheet" href="bicam-dpwh-restorations.css?v=c1ade120b445">
+  <script defer src="bicam-dpwh-restorations.js?v=a998cce620d7"></script>
 </head>
 <body>
   <header class="masthead">
@@ -51,6 +51,51 @@
       </div>
       <figcaption class="muted chart-blurb">Senate finance chair JV Ejercito moved to adopt the revised DPWH amount. House appropriations chair Mikaela Suansing accepted it on behalf of the House panel. <a href="https://budget.bettergov.ph/senate/2027/data">Budget sources</a> · <a href="https://www.youtube.com/watch?v=4dN3u3TRew8&amp;t=31061s">Watch the bicam motion</a></figcaption>
     </figure>
+    <section class="panel" id="budget-reversals"
+      data-hearings="bicam-hearing-comparison.json?v=23dc178801ee"
+      data-posted="bicam-posted-comparison.json?v=1f692970a737" aria-labelledby="reversals-title">
+      <h2 id="reversals-title">What changed across the House, Senate and bicam</h2>
+      <p class="muted chart-blurb">Browse the indexed December 12–14 hearings or the posted BetterGov budget lines. Senate GAB values come from the third-reading bill. Any unmatched figures from the hearing are labeled in the row.</p>
+      <div class="controls">
+        <label for="reversal-source">Records
+          <select id="reversal-source">
+            <option value="hearings">All indexed hearing items</option>
+            <option value="decided">All posted decisions</option>
+            <option value="carried_over">All posted carryovers</option>
+          </select>
+        </label>
+        <label class="project-search" for="reversal-query">Search
+          <input id="reversal-query" type="search" placeholder="Agency, program, project or provision" autocomplete="off">
+        </label>
+        <label for="reversal-direction">Pattern
+          <select id="reversal-direction"><option value="">All outcomes</option></select>
+        </label>
+        <label id="reversal-kind-control" for="reversal-kind">Hearing item type
+          <select id="reversal-kind">
+            <option value="">All types</option>
+            <option value="Agency">Agency totals</option>
+            <option value="Item">Program and project details</option>
+            <option value="policy">Motions, provisions and requests</option>
+          </select>
+        </label>
+      </div>
+      <p class="date-note" id="reversal-snapshot"></p>
+      <div class="comparison-patterns" id="reversal-summary" aria-label="Number of items by pattern"></div>
+      <p class="result-status" id="reversal-feedback" role="status">Loading the bicam comparison…</p>
+      <p id="reversal-legend" class="muted chart-blurb" hidden>Amount bars share a scale within each row. Hearing totals can overlap with the programs and projects listed beneath them.</p>
+      <div id="reversal-table" hidden>
+        <div class="comparison-head" aria-hidden="true">
+          <span>Budget item</span><span>House HGAB</span><span>Senate GAB</span><span>Bicam</span>
+        </div>
+        <ol class="comparison-rows" id="reversal-rows"></ol>
+      </div>
+      <div class="pagination" id="reversal-pagination" hidden>
+        <button type="button" class="button" id="reversal-previous">Previous</button>
+        <span id="reversal-page-number"></span>
+        <button type="button" class="button" id="reversal-next">Next</button>
+      </div>
+      <p class="muted chart-blurb">The hearings include unresolved proposals and provisions. Carryovers show BetterGov’s starting amounts. The posted views exclude residual accounting entries and totals already covered by project rows. <a href="https://budget-transparency-portal.senate.gov.ph/livestreams/gaa-2027">Senate recordings</a> · <a href="https://tordecilla.github.io/budget-hearings-2026/bicam-summary/">Public hearing index</a> · <a href="https://budget.bettergov.ph/bicam/2027">BetterGov bicam feed</a> · <a href="https://budget.bettergov.ph/senate/2027/data">Senate bill sources</a></p>
+    </section>
     <section class="panel" id="why-the-senate-gave-ground" aria-labelledby="reasons-title">
       <h2 id="reasons-title">What the conferees said</h2>
       <p class="reason"><strong>Public works.</strong> Ejercito said 2,380 of the 3,132 projects initially flagged by the Senate had met the requirements in its preliminary reassessment. Suansing said DPWH district offices had uploaded supporting documents. <a href="https://www.pna.gov.ph/article/p64906-b-dpwh-budget-okd-after-review-of-flagged-projects">DPWH deliberations</a></p>
@@ -131,46 +176,6 @@
           </table>
         </div>
         <p class="muted chart-blurb">The DSWD total includes ₱54.98M in personnel services carried over at the same amount in all three versions.</p>
-      </section>
-      <section class="panel" id="budget-reversals" data-source="bicam-budget-reversals.json?v=d78672c280da" aria-labelledby="reversals-title">
-        <h2 id="reversals-title">Budget-wide reversals</h2>
-        <p class="muted chart-blurb">Compare House, Senate and posted bicam amounts across departments. The list includes both directions of reversal.</p>
-        <p class="date-note" id="reversal-snapshot"></p>
-        <p class="reversal-summary" id="reversal-summary"></p>
-        <div class="controls">
-          <label class="project-search" for="reversal-query">Search budget lines
-            <input id="reversal-query" type="search" placeholder="Program, agency or budget line" autocomplete="off">
-          </label>
-          <label for="reversal-direction">Direction
-            <select id="reversal-direction">
-              <option value="">Both directions</option>
-              <option value="up">Senate cut, bicam raised</option>
-              <option value="down">Senate raised, bicam cut</option>
-            </select>
-          </label>
-          <label for="reversal-status">Posting status
-            <select id="reversal-status">
-              <option value="decided">Posted decisions</option>
-              <option value="carried_over">Posted carryovers</option>
-              <option value="">Decisions and carryovers</option>
-            </select>
-          </label>
-        </div>
-        <p class="result-status" id="reversal-feedback" role="status">Loading budget-wide reversals…</p>
-        <div class="table-wrap" id="reversal-table" hidden>
-          <table>
-            <thead>
-              <tr><th scope="col">Budget line</th><th scope="col" class="amount">House</th><th scope="col" class="amount">Senate</th><th scope="col" class="amount">Posted bicam</th><th scope="col" class="amount">Bicam vs Senate</th><th scope="col">Direction and status</th></tr>
-            </thead>
-            <tbody id="reversal-rows"></tbody>
-          </table>
-        </div>
-        <div class="pagination" id="reversal-pagination" hidden>
-          <button type="button" class="button" id="reversal-previous">Previous</button>
-          <span id="reversal-page-number"></span>
-          <button type="button" class="button" id="reversal-next">Next</button>
-        </div>
-        <p class="muted chart-blurb">Carryovers can appear while a department’s posting is delayed. This comparison excludes residual accounting lines and parent amounts set by their project lines.</p>
       </section>
       <section class="panel" id="amount-chart" aria-labelledby="chart-title">
         <h2 id="chart-title">Where the Senate cut and bicam raised</h2>
