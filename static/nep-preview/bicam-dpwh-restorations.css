@@ -149,9 +149,9 @@
 .comparison-links { display: flex; flex-wrap: wrap; gap: 3px 9px; margin-top: 3px; font-size: .73rem; }
 .comparison-amount { font-size: .87rem; font-variant-numeric: tabular-nums; align-self: start; }
 .comparison-bar { display: block; height: 5px; border-radius: 3px; margin-top: 4px; }
-.comparison-bar.comparison-house { background: #536879; }
-.comparison-bar.comparison-senate { background: var(--senate-cut); }
-.comparison-bar.comparison-bicam { background: var(--rebound); }
+.comparison-bar.comparison-house { background: #b76b00; }
+.comparison-bar.comparison-senate { background: #0068c4; }
+.comparison-bar.comparison-bicam { background: #ac247f; }
 .budget-overview { margin: 0 0 18px; }
 .budget-overview-legend {
   display: flex;
