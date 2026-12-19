@@ -309,24 +309,24 @@ function renderBudgetOverview(rows) {
   const plot = get("budget-overview-bars");
   const detail = get("budget-overview-detail");
   const stages = [["House HGAB", "house"], ["Senate GAB", "senate"], ["Bicam", "bicam"]];
-  const groups = rows.map((row, index) => {
+  const comparable = rows.filter(({house_php, senate_php, bicam_php}) =>
+    [house_php, senate_php, bicam_php].every(Number.isFinite)
+  );
+  if (!comparable.length) return;
+  const groups = comparable.map((row, index) => {
     const amounts = [row.house_php, row.senate_php, row.bicam_php];
-    const max = Math.max(1, ...amounts.map((amount) => amount ?? 0));
+    const max = Math.max(1, ...amounts);
     const label = row.title + " · " + stages.map(([name], stage) =>
-      name + " " + (amounts[stage] == null ? "—" : pesos(amounts[stage]))
+      name + " " + pesos(amounts[stage])
     ).join(" · ");
     const group = node("button", undefined, "budget-overview-group");
-    if (amounts.some((amount) => amount == null)) group.classList.add("budget-overview-incomplete");
     group.type = "button";
     group.tabIndex = index === 0 ? 0 : -1;
     group.setAttribute("aria-label", label);
     for (const [stage, [, color]] of stages.entries()) {
       const bar = node("span", undefined, "budget-overview-bar comparison-bar comparison-" + color);
       bar.setAttribute("aria-hidden", "true");
-      if (amounts[stage] != null) {
-        bar.style.height = (100 * amounts[stage] / max) + "%";
-        bar.classList.add("budget-overview-known");
-      }
+      bar.style.height = (100 * amounts[stage] / max) + "%";
       group.append(bar);
     }
     return group;
