@@ -309,30 +309,51 @@ function renderBudgetOverview(rows) {
   const plot = get("budget-overview-bars");
   const detail = get("budget-overview-detail");
   const stages = [["House HGAB", "house"], ["Senate GAB", "senate"], ["Bicam", "bicam"]];
-  const comparable = rows.filter(({house_php, senate_php, bicam_php}) =>
-    [house_php, senate_php, bicam_php].every(Number.isFinite)
-  );
-  if (!comparable.length) return;
-  const groups = comparable.map((row, index) => {
-    const amounts = [row.house_php, row.senate_php, row.bicam_php];
-    const max = Math.max(1, ...amounts);
-    const label = row.title + " · " + stages.map(([name], stage) =>
-      name + " " + pesos(amounts[stage])
-    ).join(" · ");
-    const group = node("button", undefined, "budget-overview-group");
-    group.type = "button";
-    group.tabIndex = index === 0 ? 0 : -1;
-    group.setAttribute("aria-label", label);
-    for (const [stage, [, color]] of stages.entries()) {
-      const bar = node("span", undefined, "budget-overview-bar comparison-bar comparison-" + color);
-      bar.setAttribute("aria-hidden", "true");
-      bar.style.height = (100 * amounts[stage] / max) + "%";
-      group.append(bar);
+  const patterns = [
+    {label: "Low → High → Low", groups: []},
+    {label: "High → Low → High", groups: []},
+    {label: "Very low → Very low → Very high", groups: []},
+  ];
+  for (const row of rows) {
+    const {house_php: house, senate_php: senate, bicam_php: bicam} = row;
+    const amounts = [house, senate, bicam];
+    if (!amounts.every(Number.isFinite)) continue;
+    const largestBill = Math.max(house, senate);
+    const pattern = bicam > largestBill && bicam >= 2 * largestBill ? patterns[2]
+      : senate > Math.max(house, bicam) ? patterns[0]
+      : senate < Math.min(house, bicam) ? patterns[1]
+      : null;
+    if (pattern) {
+      const max = Math.max(1, ...amounts);
+      const label = row.title + " · " + row.status + " · " + stages.map(([name], stage) =>
+        name + " " + pesos(amounts[stage])
+      ).join(" · ");
+      const group = node("button", undefined, "budget-overview-group");
+      group.type = "button";
+      group.tabIndex = -1;
+      group.setAttribute("aria-label", label);
+      for (const [stage, [, color]] of stages.entries()) {
+        const bar = node("span", undefined, "budget-overview-bar comparison-bar comparison-" + color);
+        bar.setAttribute("aria-hidden", "true");
+        bar.style.height = (100 * amounts[stage] / max) + "%";
+        group.append(bar);
+      }
+      pattern.groups.push(group);
     }
-    return group;
-  });
-  plot.replaceChildren(...groups);
+  }
+  const groups = patterns.flatMap((pattern) => pattern.groups);
+  if (!groups.length) return;
+  plot.replaceChildren(...patterns.map(({label, groups: items}) => {
+    const panel = node("section", undefined, "budget-overview-panel");
+    const heading = node("h3", label);
+    heading.append(node("span", number.format(items.length)));
+    const bars = node("div", undefined, "budget-overview-bars");
+    bars.append(...items);
+    panel.append(heading, bars);
+    return panel;
+  }));
   let active = groups[0];
+  active.tabIndex = 0;
   const showDetail = (event) => {
     const group = event.target.closest("button");
     if (!group) return;
@@ -345,9 +366,10 @@ function renderBudgetOverview(rows) {
   };
   for (const event of ["pointerover", "focusin", "click"]) plot.addEventListener(event, showDetail);
   plot.addEventListener("keydown", (event) => {
+    const position = groups.indexOf(active);
     const destinations = {
-      ArrowLeft: active.previousElementSibling,
-      ArrowRight: active.nextElementSibling,
+      ArrowLeft: groups[position - 1],
+      ArrowRight: groups[position + 1],
       Home: groups[0],
       End: groups.at(-1),
     };
