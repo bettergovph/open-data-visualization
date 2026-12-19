@@ -6,8 +6,8 @@
   <meta name="robots" content="noindex">
   <title>Why did the Senate give ground to the House in bicam? · BetterGov Research</title>
   <link rel="stylesheet" href="senate-floor-proposals.css?v=8c53271c4dcc">
-  <link rel="stylesheet" href="bicam-dpwh-restorations.css?v=c1ade120b445">
-  <script defer src="bicam-dpwh-restorations.js?v=a998cce620d7"></script>
+  <link rel="stylesheet" href="bicam-dpwh-restorations.css?v=701af58b5f0e">
+  <script defer src="bicam-dpwh-restorations.js?v=143005047ab8"></script>
 </head>
 <body>
   <header class="masthead">
@@ -54,6 +54,16 @@
     <section class="panel" id="budget-reversals"
       data-hearings="bicam-hearing-comparison.json?v=23dc178801ee"
       data-posted="bicam-posted-comparison.json?v=1f692970a737" aria-labelledby="reversals-title">
+      <figure class="budget-overview" id="budget-overview" aria-label="Three budget versions for every indexed hearing item" hidden>
+        <figcaption class="budget-overview-legend">
+          <span><i class="comparison-bar comparison-house" aria-hidden="true"></i> House HGAB</span>
+          <span><i class="comparison-bar comparison-senate" aria-hidden="true"></i> Senate GAB</span>
+          <span><i class="comparison-bar comparison-bicam" aria-hidden="true"></i> Bicam</span>
+          <small>Scaled per hearing item · faded when incomplete</small>
+        </figcaption>
+        <div class="budget-overview-bars" id="budget-overview-bars"></div>
+        <div class="budget-overview-detail" id="budget-overview-detail"></div>
+      </figure>
       <h2 id="reversals-title">What changed across the House, Senate and bicam</h2>
       <p class="muted chart-blurb">Browse the indexed December 12–14 hearings or the posted BetterGov budget lines. Senate GAB values come from the third-reading bill. Any unmatched figures from the hearing are labeled in the row.</p>
       <div class="controls">

@@ -303,6 +303,61 @@ const reversalPageSize = 12;
 const hearingAgreements = new Set(["Agreed", "Amended", "House adopted", "Senate adopted"]);
 const comparisonSnapshots = new Map();
 
+function renderBudgetOverview(rows) {
+  const chart = get("budget-overview");
+  if (!chart.hidden) return;
+  const plot = get("budget-overview-bars");
+  const detail = get("budget-overview-detail");
+  const stages = [["House HGAB", "house"], ["Senate GAB", "senate"], ["Bicam", "bicam"]];
+  const groups = rows.map((row, index) => {
+    const amounts = [row.house_php, row.senate_php, row.bicam_php];
+    const max = Math.max(1, ...amounts.map((amount) => amount ?? 0));
+    const label = row.title + " · " + stages.map(([name], stage) =>
+      name + " " + (amounts[stage] == null ? "—" : pesos(amounts[stage]))
+    ).join(" · ");
+    const group = node("button", undefined, "budget-overview-group");
+    if (amounts.some((amount) => amount == null)) group.classList.add("budget-overview-incomplete");
+    group.type = "button";
+    group.tabIndex = index === 0 ? 0 : -1;
+    group.setAttribute("aria-label", label);
+    for (const [stage, [, color]] of stages.entries()) {
+      const bar = node("span", undefined, "budget-overview-bar comparison-bar comparison-" + color);
+      bar.setAttribute("aria-hidden", "true");
+      if (amounts[stage] != null) {
+        bar.style.height = (100 * amounts[stage] / max) + "%";
+        bar.classList.add("budget-overview-known");
+      }
+      group.append(bar);
+    }
+    return group;
+  });
+  plot.replaceChildren(...groups);
+  let active = groups[0];
+  const showDetail = (event) => {
+    const group = event.target.closest("button");
+    if (!group) return;
+    detail.textContent = group.getAttribute("aria-label");
+    if (event.type !== "pointerover") {
+      active.tabIndex = -1;
+      active = group;
+      active.tabIndex = 0;
+    }
+  };
+  for (const event of ["pointerover", "focusin", "click"]) plot.addEventListener(event, showDetail);
+  plot.addEventListener("keydown", (event) => {
+    const destinations = {
+      ArrowLeft: active.previousElementSibling,
+      ArrowRight: active.nextElementSibling,
+      Home: groups[0],
+      End: groups.at(-1),
+    };
+    if (!(event.key in destinations)) return;
+    event.preventDefault();
+    destinations[event.key]?.focus();
+  });
+  chart.hidden = false;
+}
+
 function budgetLineName(row) {
   const headings = /^(?:Central Office|National Capital Region|Region [IVXLC]+\b|Operations$|REGULAR PROGRAMS$|PROJECT\(S\)$|Locally-Funded Project\(s\)$|MOOE$|CO$|PS$)/i;
   const relevant = row.headings.filter((heading) => !headings.test(heading));
@@ -435,6 +490,7 @@ async function loadComparison() {
       }));
     }
     const snapshot = await comparisonSnapshots.get(key);
+    if (key === "hearings") renderBudgetOverview(snapshot.rows);
     if (source !== get("reversal-source").value) return;
     reversalRows = key === "hearings" ? snapshot.rows : snapshot.rows.filter((row) => row.status === source);
     get("reversal-snapshot").textContent = key === "hearings"
