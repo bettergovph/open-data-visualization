@@ -173,12 +173,12 @@
 .budget-overview-legend small { font-size: inherit; }
 .budget-overview-panels {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
 .budget-overview-panel {
   min-width: 0;
-  padding: 8px;
+  padding: 12px;
   border: 1px solid var(--line);
   border-radius: 6px;
 }
@@ -186,23 +186,24 @@
   display: flex;
   justify-content: space-between;
   gap: 5px;
-  margin-bottom: 5px;
-  font-size: .79rem;
+  margin-bottom: 10px;
+  font-size: 1rem;
   font-weight: 650;
 }
 .budget-overview-panel h3 span { color: var(--muted); font-variant-numeric: tabular-nums; }
 .budget-overview-bars {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(21px, 1fr));
-  gap: 6px 5px;
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  gap: 10px 5px;
 }
 .budget-overview-group {
   display: grid;
-  grid-template: minmax(0, 1fr) / repeat(3, minmax(0, 1fr));
+  grid-template: minmax(0, 1fr) / repeat(3, minmax(0, 24px));
+  justify-content: center;
   align-items: end;
-  gap: 1px;
-  height: 33px;
-  padding: 1px 1px 2px;
+  gap: 2px;
+  height: 106px;
+  padding: 2px 2px 3px;
   border: 0;
   border-bottom: 1px solid var(--line);
   border-radius: 2px;
@@ -217,7 +218,6 @@
   .comparison-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; }
   .comparison-label { grid-column: 1 / -1; }
   .comparison-mobile-label { display: block; color: var(--muted); font-size: .72rem; }
-  .budget-overview-panels { grid-template-columns: 1fr; }
-  .budget-overview-bars { grid-template-columns: repeat(auto-fill, minmax(14px, 1fr)); gap: 4px 3px; }
-  .budget-overview-group { height: 24px; padding-inline: 0; }
+  .budget-overview-bars { grid-template-columns: repeat(auto-fit, minmax(42px, 1fr)); gap: 7px 5px; }
+  .budget-overview-group { height: 72px; }
 }

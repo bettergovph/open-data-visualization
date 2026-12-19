@@ -12,7 +12,7 @@ from urllib.parse import urljoin
 from zipfile import ZipFile
 
 from build_bicam_budget_reversals import build as build_posted
-from build_bicam_dpwh_restorations import REVISIONS, read_json
+from build_bicam_dpwh_restorations import DEPARTMENT, REVISIONS, collect_pages, read_json
 
 STATIC = Path(__file__).resolve().parents[1] / "static/nep-preview"
 HEARING_INDEX = "https://tordecilla.github.io/budget-hearings-2026/bicam-summary/"
@@ -58,6 +58,14 @@ COMBINED_LINES = {
 DPWH_LOCAL_PROGRAMS = {
     "Asset Preservation Program", "Network Development Program", "Bridge Program", "Flood Management Program",
 }
+DPWH_HEARING = "https://www.youtube.com/watch?v=4dN3u3TRew8&t="
+DPWH_PROJECT_GROUPS = (
+    ("u:dpwh-op-cssp", "Convergence and Special Support Program", False, 275_406_885_000),
+    ("u:dpwh-fap-ap", "Asset Preservation Program", True, 564_457_000),
+    ("u:dpwh-fap-ndp", "Network Development Program", True, 11_777_542_000),
+    ("u:dpwh-fap-bridge", "Bridge Program", True, 1_507_279_000),
+    ("u:dpwh-fap-flood", "Flood Management Program", True, 1_616_763_000),
+)
 
 
 def norm(label):
@@ -93,6 +101,45 @@ def hearing_rows(path):
     assert rows and {r["day"] for r in rows} == {12, 13, 14}
     assert len(rows) == html.count("<tr data-agency=")
     return rows
+
+
+def dpwh_worksheet_rows(snapshot, comparison):
+    source = "https://budget.bettergov.ph/bicam/2027/d/" + DEPARTMENT
+    baseline = collect_pages([read_json(path) for path in sorted((comparison / DEPARTMENT).glob("*.json"))])
+    posted = collect_pages([read_json(path) for path in sorted((snapshot / DEPARTMENT).glob("*.json"))])
+    items = []
+    for id_, program, assisted, bicam in DPWH_PROJECT_GROUPS:
+        # A-5 prints Senate-only CSSP projects with the same program in capitals.
+        # Include both label forms when reconstructing the full Senate amount.
+        lines = [
+            row for row in baseline.values()
+            if row["kind"] == "project" and len(row["headings"]) >= 3
+            and norm(row["headings"][1]) == norm(program)
+            and (row["headings"][2] == "Foreign-assisted projects") == assisted
+        ]
+        assert lines
+        house, senate = (sum(row[key] for row in lines) for key in AMOUNT_KEYS)
+        change = posted[id_]
+        assert change["status"] == "decided" and change["approved"]
+        assert change["house_php"] == change["senate_php"] == 0
+        assert house + change["bicam_php"] == bicam
+        title = program + (" · foreign-assisted projects" if assisted else "")
+        items.append((title, house, senate, bicam, source + "?item=" + id_, "08:38:55", 31135))
+
+    for title, id_ in (
+        ("Payments of contractual obligations", "ib:25:17:6"),
+        ("Public-Private Partnership Strategic Support Fund", "dpwh:house-reading:16062"),
+    ):
+        row = posted[id_]
+        assert row["status"] == "decided" and row["approved"]
+        items.append((title, row["house_php"], row["senate_php"], row["bicam_php"],
+                      source + "?item=" + id_, "08:37:42", 31062))
+
+    return [{
+        "title": title, "agency": "DPWH", "kind": "Item", "day": 14, "status": "Senate adopted",
+        "house_php": house, "senate_php": senate, "bicam_php": bicam, "bill_source": SENATE_SOURCE,
+        "links": [[time, DPWH_HEARING + str(second) + "s"], ["BetterGov detail", link]],
+    } for title, house, senate, bicam, link, time, second in items]
 
 
 def summary_matches(archive):
@@ -206,6 +253,10 @@ if __name__ == "__main__":
     hearings = hearing_rows(args.hearing_index_html)
     for row in hearings:
         row["house_php"], row["senate_php"], row["bill_source"] = match_bill(row, summary, matches, by_id)
+    last_dpwh = max(i for i, row in enumerate(hearings) if row["agency"] == "DPWH")
+    additions = dpwh_worksheet_rows(args.snapshot, args.comparison)
+    assert not {r["title"] for r in additions} & {r["title"] for r in hearings if r["agency"] == "DPWH"}
+    hearings[last_dpwh + 1:last_dpwh + 1] = additions
     write_json("bicam-hearing-comparison.json", {"source": HEARING_INDEX, "rows": hearings})
     write_json("bicam-posted-comparison.json", posted)
     print(f"{len(hearings):,} hearing records, {sum(r['bill_source'] is not None for r in hearings):,} matched to the published bills.")
