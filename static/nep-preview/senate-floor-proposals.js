@@ -13,11 +13,52 @@ let component;
 let currentPage = 0;
 let relatedItems;
 let unlinked;
+let bicam;
 
 function element(tag, value) {
   const node = document.createElement(tag);
   if (value !== undefined) node.textContent = value;
   return node;
+}
+
+function sourceLink(label, url) {
+  const link = element("a", label);
+  link.href = url;
+  return link;
+}
+
+function amountCell(amount, prefix = "") {
+  const cell = element("td", amount == null ? "—" : prefix + pesos(amount));
+  cell.className = "amount";
+  return cell;
+}
+
+function namedTrace(item) {
+  return bicam?.named[item.register_id];
+}
+
+function hasProjectLinks(item) {
+  return item.candidate_ids.length > 0 || Boolean(namedTrace(item));
+}
+
+function renderNamedTraces() {
+  const rows = Object.values(bicam.named).map((trace) => {
+    const row = element("tr");
+    const title = element("th");
+    title.scope = "row";
+    const proposalLink = sourceLink(trace.name, "#lacson/" + trace.component_id);
+    proposalLink.addEventListener("click", revealProposal);
+    title.append(proposalLink);
+    const links = element("td");
+    links.className = "budget-source-list";
+    links.append(sourceLink("Floor transcript", trace.floor_url), sourceLink("House PDF", trace.house_pdf),
+      sourceLink("Senate PDF", trace.senate_pdf), sourceLink("Bicam PDF", trace.bicam_pdf));
+    row.append(title, amountCell(trace.floor_php, "+"), amountCell(trace.house_php), amountCell(trace.senate_php),
+      amountCell(trace.bicam_php), amountCell(trace.senate_php - trace.bicam_php, "−"), links);
+    return row;
+  });
+  get("named-trace-rows").replaceChildren(...rows);
+  get("named-trace-table").hidden = false;
 }
 
 function readSelection() {
@@ -65,7 +106,7 @@ function renderProposal() {
 function renderComponents() {
   const onlyMatches = get("components-filter").value === "matches";
   const rows = proposal.components
-    .filter((entry) => !onlyMatches || entry.candidate_ids.length)
+    .filter((entry) => !onlyMatches || hasProjectLinks(entry))
     .map((entry) => {
       const row = element("tr");
       const title = element("td");
@@ -81,9 +122,10 @@ function renderComponents() {
       title.append(link, agency);
       const amountLabel = entry.signal === "Amount disputed" ? "Disputed" : "Unstated";
       const amount = element("td", entry.floor_php == null ? amountLabel : pesos(entry.floor_php));
-      const count = element("td", number.format(entry.candidate_ids.length));
+      const trace = namedTrace(entry);
+      const count = element("td", number.format(trace ? 1 : entry.candidate_ids.length));
       amount.className = count.className = "amount";
-      row.append(title, amount, element("td", entry.signal), count);
+      row.append(title, amount, element("td", trace ? "Named project and loan" : entry.signal), count);
       return row;
     });
   if (!rows.length) {
@@ -124,30 +166,33 @@ function projectRow(project) {
   const office = element("span", project.office);
   office.className = "project-meta";
   geography.append(office);
-  const amount = element("td", pesos(project.senate_php));
-  amount.className = "amount";
   const source = element("td");
-  const link = element("a", "PDF p. " + project.senate_pdf_page);
-  link.href = project.senate_pdf_url;
-  link.target = "_blank";
-  link.rel = "noopener";
-  link.setAttribute("aria-label", "Senate annex PDF page " + project.senate_pdf_page + " for " + project.senate_id);
-  source.append(link);
-  row.append(title, geography, amount, source);
+  source.className = "budget-source-list";
+  if (project.house_pdf) source.append(sourceLink("House PDF", project.house_pdf));
+  source.append(sourceLink("Senate PDF", project.senate_pdf_url || project.senate_pdf));
+  if (project.bicam_pdf) source.append(sourceLink("Bicam PDF", project.bicam_pdf));
+  if (project.bicam_php === 0 && project.id) {
+    source.append(sourceLink("Bicam comparison", "https://budget.bettergov.ph/bicam/2027/d/department-of-public-works-and-highways?item=" + encodeURIComponent(project.id)));
+  }
+  row.append(title, geography, amountCell(project.senate_php), amountCell(project.bicam_php), source);
   return row;
 }
 
 const comparators = {
   amount: (a, b) => b.senate_php - a.senate_php || annexIndex(a) - annexIndex(b),
+  bicam: (a, b) => (b.bicam_php ?? -1) - (a.bicam_php ?? -1) || annexIndex(a) - annexIndex(b),
   annex: (a, b) => annexIndex(a) - annexIndex(b),
   title: (a, b) => a.title.localeCompare(b.title, "en-PH"),
 };
 
 function renderProjects() {
   const example = component.example_ids.length > 0 && get("project-view").value === "example";
+  const trace = namedTrace(component);
   const ids = example ? component.example_ids : component.candidate_ids;
   const query = normalized(get("project-search").value.trim());
-  const projects = ids.map((id) => dataset.projects[id])
+  const pool = trace ? [{...trace, senate_id: trace.id}]
+    : ids.map((id) => ({...dataset.projects[id], ...bicam?.projects[id]}));
+  const projects = pool
     .filter((row) => normalized(
       [row.title, row.office, row.region, row.senate_id, row.program, row.subprogram].join(" ")
     ).includes(query))
@@ -157,22 +202,25 @@ function renderProjects() {
   const shown = projects.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
   const total = projects.reduce((sum, row) => sum + row.senate_php, 0);
 
-  get("project-controls").hidden = ids.length === 0;
+  get("project-controls").hidden = pool.length === 0;
   get("project-table").hidden = shown.length === 0;
   get("project-rows").replaceChildren(...shown.map(projectRow));
   get("pagination").hidden = pages <= 1;
   get("previous-page").disabled = currentPage === 0;
   get("next-page").disabled = currentPage + 1 >= pages;
   get("page-number").textContent = "Page " + (currentPage + 1) + " of " + pages;
-  const label = proposal.id === "unlinked" ? "without a candidate link"
+  const label = trace ? "named on the floor" : proposal.id === "unlinked" ? "without a candidate link"
     : example ? "in the exact-fit example" : "in the candidate list";
-  if (ids.length === 0) {
+  if (pool.length === 0) {
     get("project-status").textContent = "No project-level candidates available for this component.";
   } else if (shown.length === 0) {
     get("project-status").textContent = "No projects match your search.";
   } else {
     const count = number.format(projects.length) + (projects.length === 1 ? " project" : " projects");
     get("project-status").textContent = count + " " + label + " · " + pesos(total)
+      + " in the Senate bill"
+      + (bicam ? " · " + pesos(projects.reduce((sum, row) => sum + row.bicam_php, 0)) + " in bicam"
+        + " · " + number.format(projects.filter((row) => row.bicam_php > 0).length) + " funded" : "")
       + (query ? " across filtered results" : "");
   }
 }
@@ -273,9 +321,13 @@ function applySelection() {
   component = nextComponent;
   renderDirectory();
   renderProposal();
-  get("projects-title").textContent = proposal.id === "unlinked" ? component.label
+  const trace = namedTrace(component);
+  get("projects-title").textContent = trace ? "Named project · " + trace.name : proposal.id === "unlinked" ? component.label
     : "Potential project matches · " + component.label;
-  get("component-note").textContent = component.note;
+  get("component-note").textContent = trace
+    ? "The floor request identifies this project by name and loan. The House bill carried " + pesos(trace.house_php)
+      + ". The Senate and bicam columns show full appropriations."
+    : component.note;
   const itemSource = get("item-source");
   itemSource.hidden = !component.floor_url;
   if (component.floor_url) {
@@ -300,6 +352,13 @@ async function start() {
     const response = await fetch("senate-floor-proposals.json");
     if (!response.ok) throw new Error("Could not load proposal data");
     dataset = await response.json();
+    const bicamSource = document.querySelector("main[data-bicam-source]").dataset.bicamSource;
+    bicam = await fetch(bicamSource).then((result) => {
+      if (!result.ok) throw new Error("Could not load bicam data");
+      return result.json();
+    }).catch(() => null);
+    if (bicam) renderNamedTraces();
+    for (const link of document.querySelectorAll(".trace-floor-link")) link.addEventListener("click", revealProposal);
     get("cohort").textContent = number.format(dataset.cohort_count) + " projects · " + pesos(dataset.cohort_php);
     get("register-count").textContent = dataset.register_count + " items · " + dataset.proposals.length + " senators";
     relatedItems = new Map();
@@ -331,8 +390,8 @@ async function start() {
     window.addEventListener("hashchange", applySelection);
     get("proposal-search").addEventListener("input", renderDirectory);
     get("components-filter").addEventListener("change", () => {
-      if (get("components-filter").value === "matches" && component.candidate_ids.length === 0) {
-        const firstMatch = proposal.components.find((entry) => entry.candidate_ids.length > 0);
+      if (get("components-filter").value === "matches" && !hasProjectLinks(component)) {
+        const firstMatch = proposal.components.find(hasProjectLinks);
         if (firstMatch) location.hash = proposal.id + "/" + firstMatch.id;
       }
       renderComponents();

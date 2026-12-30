@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>FY2027 Senate floor proposals · BetterGov Research</title>
-  <link rel="stylesheet" href="senate-floor-proposals.css?v=8c53271c4dcc">
-  <script defer src="senate-floor-proposals.js?v=4fe0b4077"></script>
+  <link rel="stylesheet" href="senate-floor-proposals.css?v=560ee7902593">
+  <script defer src="senate-floor-proposals.js?v=49cdd2f1c47b"></script>
 </head>
 <body>
   <header class="masthead">
@@ -14,11 +14,11 @@
       <a class="brand" href="./" aria-label="BetterGov Research home">BetterGov <span>Research</span></a>
     </div>
   </header>
-  <main class="shell">
+  <main class="shell" data-bicam-source="senate-floor-bicam.json?v=a6f7f4530502">
     <section class="intro" aria-labelledby="page-title">
       <p class="eyebrow">FY2027 GENERAL APPROPRIATIONS BILL · HB 10858</p>
       <h1 id="page-title">Senate floor proposals</h1>
-      <p class="lead">Browse the December 7 floor register and trace possible project matches in the third-reading DPWH annex.</p>
+      <p class="lead">Trace December 7 floor proposals through the third-reading DPWH annex and into the ratified bicam report.</p>
       <dl class="facts">
         <div><dt>Floor amendments</dt><dd>December 7, 2026</dd></div>
         <div><dt>Senate third reading</dt><dd>December 10, 2026</dd></div>
@@ -27,7 +27,20 @@
       </dl>
       <div class="scope">
         <strong>How to read the matches</strong>
-        <p>Every candidate comes from BetterGov’s 1,062 Senate-added DPWH projects flagged as pending supporting documents. Select a floor item to see why it may connect to a project. A regional lead or a shared facility is weaker than a project title and amount match. Projects may appear under several floor items.</p>
+        <p>The candidate search starts with 1,062 Senate additions flagged as awaiting documents in the third-reading data. A bicam amount verifies the outcome of an annex line. A candidate link to a senator still depends on what the floor record identifies. Regional matches and exact-fit examples can overlap.</p>
+      </div>
+    </section>
+    <section class="amount-chart" id="ratified-traces" aria-labelledby="traces-title">
+      <h2 id="traces-title">What can be traced into bicam?</h2>
+      <p class="chart-note"><strong>₱51.32B in Senate additions.</strong> Of the 1,062 flagged annex lines on this page, 1,057 stayed funded at <strong>₱51.04B</strong> in bicam. Five went to zero. Four additional funded lines worth ₱277M appear in the full 1,061-line list. Gatchalian’s ₱3.13B and Raffy Tulfo’s ₱2.30B exact-fit examples kept their Senate amounts. Those sets are possible matches to the floor proposals. <a href="bicam-senate-projects.html">See the full Senate additions list</a></p>
+      <p class="chart-note"><strong>₱79.90B in House restorations.</strong> The December 7 register does not itemize which House-added lines were restored in bicam. Gatchalian’s separate mention of <a href="#gatchalian/amendment-100" class="trace-floor-link">295 flagged projects</a> referred to executive-proposal projects removed at committee stage. <a href="bicam-house-projects.html">See the 2,990 House additions bicam raised</a> · <a href="https://www.abs-cbn.com/news/nation/2026/11/21/dpwh-projects-without-supporting-documents-wont-get-senate-funding-gatchalian-1140">Source for the 295 projects</a></p>
+      <h3 id="named-traces-title">Two named projects among the 20 foreign-assisted cuts</h3>
+      <p class="chart-note">Lacson named both projects on the floor. His restoration requests were additions to the proposed amounts, while the other columns show the full appropriation in each version. The two lines account for ₱31.66B of the ₱51.49B cut from the Senate bill across all 20 projects. <a href="bicam-dpwh-restorations.html?records=dpwh&amp;pattern=down#budget-reversals">See all 20</a></p>
+      <div class="table-wrap" id="named-trace-table" role="region" aria-labelledby="named-traces-title" tabindex="0" hidden>
+        <table>
+          <thead><tr><th scope="col">Project</th><th scope="col" class="amount">Floor request</th><th scope="col" class="amount">House bill</th><th scope="col" class="amount">Senate bill</th><th scope="col" class="amount">Bicam report</th><th scope="col" class="amount">Cut from Senate</th><th scope="col">Sources</th></tr></thead>
+          <tbody id="named-trace-rows"></tbody>
+        </table>
       </div>
     </section>
     <p id="load-status" role="status">Loading floor proposals…</p>
@@ -83,7 +96,7 @@
             <label for="components-filter">Show
               <select id="components-filter">
                 <option value="all">All floor items</option>
-                <option value="matches">Items with project candidates</option>
+                <option value="matches">Items with project links</option>
               </select>
             </label>
           </div>
@@ -111,7 +124,8 @@
             </label>
             <label for="project-sort">Sort by
               <select id="project-sort">
-                <option value="amount">Largest amount</option>
+                <option value="amount">Largest Senate amount</option>
+                <option value="bicam">Largest bicam amount</option>
                 <option value="annex">Annex order</option>
                 <option value="title">Project title</option>
               </select>
@@ -120,7 +134,7 @@
           <p class="result-status" id="project-status" role="status"></p>
           <div class="table-wrap" id="project-table">
             <table>
-              <thead><tr><th scope="col">Project</th><th scope="col">Region and office</th><th scope="col" class="amount">Senate amount</th><th scope="col">Source</th></tr></thead>
+              <thead><tr><th scope="col">Project</th><th scope="col">Region and office</th><th scope="col" class="amount">Senate amount</th><th scope="col" class="amount">Bicam amount</th><th scope="col">Sources</th></tr></thead>
               <tbody id="project-rows"></tbody>
             </table>
           </div>

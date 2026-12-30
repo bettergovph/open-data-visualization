@@ -156,3 +156,9 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 20px; border-top: 1px solid #b
   .chart-value { font-size: .7rem; }
   .chart-senator { font-size: .78rem; }
 }
+/* Ratified project traces on the floor explorer. */
+#ratified-traces h3 { margin-top: 16px; }
+#named-trace-table { margin-top: 10px; }
+#named-trace-table table { min-width: 760px; }
+#named-trace-table th[scope="row"] { min-width: 165px; }
+.budget-source-list a { display: block; width: fit-content; white-space: nowrap; }
