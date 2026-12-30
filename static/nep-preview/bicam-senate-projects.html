@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>₱51.26B in Senate-added DPWH projects retained in bicam · BetterGov Research</title>
+  <meta name="description" content="Explore 1,061 FY2027 DPWH project lines funded first in the Senate bill and retained in the ratified bicam report.">
+  <link rel="stylesheet" href="senate-floor-proposals.css?v=8c53271c4dcc">
+  <link rel="stylesheet" href="bicam-senate-projects.css?v=6b39ede7ce6a">
+  <script defer src="bicam-senate-projects.js?v=d12368649868"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="./" aria-label="BetterGov Research home">BetterGov <span>Research</span></a>
+    </div>
+  </header>
+  <main class="shell" data-source="bicam-senate-projects.json?v=6e293ce016e0">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">FY2027 DPWH · RATIFIED BICAM REPORT</p>
+      <h1 id="page-title">₱51.26B in Senate-added DPWH funding survived bicam</h1>
+      <p class="lead">These 1,061 project lines had zero funding in both the executive proposal and the House bill. The Senate funded them, and they kept funding in the ratified report.</p>
+      <p class="report-links"><a href="#line-items">Browse the line items ↓</a> <a href="bicam-senate-projects.csv" download>Download the full CSV</a> <a href="bicam-dpwh-restorations.html#senate-projects-retained">Back to the bicam overview</a></p>
+      <dl class="facts report-facts">
+        <div><dt>Senate bill</dt><dd>₱51.51B across 1,066 lines</dd></div>
+        <div><dt>Senate funding retained</dt><dd>₱51.26B across 1,061 lines</dd></div>
+        <div><dt>Total in the ratified report for those 1,061 lines</dt><dd>₱51.32B</dd></div>
+      </dl>
+    </section>
+    <p id="load-status" role="status">Loading the chart and project list…</p>
+    <noscript><p>The chart and search require JavaScript. <a href="bicam-senate-projects.csv" download>Download all 1,061 lines as a CSV</a>.</p></noscript>
+    <div id="report" hidden>
+      <section class="report-panel" aria-labelledby="chart-title">
+        <div class="report-heading">
+          <h2 id="chart-title">Where the retained funding sits</h2>
+          <label for="group-by">Group chart by
+            <select id="group-by"><option value="program">Program</option><option value="region">Budget region</option></select>
+          </label>
+        </div>
+        <p class="report-note">The Convergence and Special Support Program accounted for ₱37.45B, or 73.1% of the retained funding. Select a bar to see its project lines.</p>
+        <ul class="report-chart" id="chart-rows" aria-labelledby="chart-title"></ul>
+      </section>
+      <section class="report-panel" id="line-items" aria-labelledby="table-title">
+        <h2 id="table-title">Project line items</h2>
+        <div class="controls">
+          <label class="project-search" for="query">Search
+            <input id="query" type="search" placeholder="Project title, office or ID" autocomplete="off">
+          </label>
+          <label for="region">Budget region
+            <select id="region"><option value="">All regions</option></select>
+          </label>
+          <label for="program">Program
+            <select id="program"><option value="">All programs</option></select>
+          </label>
+          <label for="sort">Sort by
+            <select id="sort"><option value="retained">Retained amount</option><option value="bicam">Bicam amount</option><option value="title">Project name</option></select>
+          </label>
+        </div>
+        <p class="result-status" id="results" role="status"></p>
+        <div class="table-wrap" id="project-table" role="region" aria-labelledby="table-title" tabindex="0">
+          <table>
+            <thead>
+              <tr><th scope="col">Project</th><th scope="col" class="amount">Senate bill</th><th scope="col" class="amount">Bicam report</th><th scope="col" class="amount">Senate funding retained</th><th scope="col">Source pages</th></tr>
+            </thead>
+            <tbody id="project-rows"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="pagination" hidden>
+          <button type="button" class="button" id="previous">Previous</button>
+          <span id="page-number"></span>
+          <button type="button" class="button" id="next">Next</button>
+        </div>
+      </section>
+    </div>
+    <section class="report-panel report-method" aria-labelledby="method-title">
+      <h2 id="method-title">How the total was calculated</h2>
+      <p>The Senate bill contained 1,066 DPWH project lines with a positive amount and zero amounts in both the executive proposal and the House bill, as matched by BetterGov. Five had zero funding in bicam. For each of the 1,061 remaining lines, we take the smaller of the Senate and bicam amounts. Those values sum to <strong>₱51,259,451,373</strong>. The bicam total includes an additional ₱57.00M above the Senate amounts on seven lines.</p>
+      <p>Program and region labels follow BetterGov’s budget classification. Central Office records can sit under NCR even when the work is elsewhere. The data tracks funding by budget stage and does not identify individual proponents or payments.</p>
+    </section>
+    <footer>
+      <a href="https://budget.bettergov.ph/bicam/2027/dpwh?view=projects">Ratified DPWH project data</a>
+      <a href="https://budget.bettergov.ph/senate/2027/data">Senate third-reading sources</a>
+      <a href="bicam-dpwh-restorations.html">Research bicam overview</a>
+      <a href="https://visualizations.bettergov.ph/bicam">BICAM infographics</a>
+    </footer>
+  </main>
+</body>
+</html>
