@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BICAM · BetterGovPH Visualizations</title>
   <meta name="description" content="See what bicam restored, kept, or cut in the FY2027 DPWH budget.">
-  <link rel="stylesheet" href="/static/css/bicam-home.css?v=7fa17b2b1b4b">
+  <link rel="stylesheet" href="/static/css/bicam-home.css?v=34eaa4d9c2c6">
 </head>
 <body>
 {% set topic_nav_active = "bicam" %}
@@ -66,7 +66,7 @@
           <div><dt><i class="bicam-above" aria-hidden="true"></i>Above the House amount</dt><dd>13</dd></div>
         </dl>
         <p class="bicam-note">Bicam added ₱79.89B above Senate amounts across the 2,990 projects it raised.</p>
-        <a class="bicam-link" href="https://research.bettergov.ph/static/nep-preview/bicam-dpwh-restorations.html#projects">Browse the project list and documents on Research →</a>
+        <a class="bicam-link" href="https://research.bettergov.ph/static/nep-preview/bicam-house-projects.html">See the ₱79.90B project list on Research →</a>
       </section>
     </div>
   </article>
@@ -105,6 +105,39 @@
         <ul class="bicam-legend" aria-hidden="true"><li><i class="bicam-restored"></i>Closer to House</li><li><i class="bicam-senate"></i>Closer to Senate</li><li><i class="bicam-gap"></i>Tie</li></ul>
         <p class="bicam-note">“Closer” means the smaller peso gap from the bicam amount. Each bar covers projects whose House and Senate amounts differed in the stated direction.</p>
         <a class="bicam-link" href="https://research.bettergov.ph/static/nep-preview/bicam-dpwh-restorations.html#budget-reversals">Explore project and program reversals on Research →</a>
+      </section>
+    </div>
+  </article>
+  <article class="bicam-story" id="foreign-assisted-cuts" aria-labelledby="foreign-cuts-title">
+    <header><h2 id="foreign-cuts-title">The 20 cuts all hit foreign-assisted projects</h2></header>
+    <div class="bicam-pair">
+      <section class="bicam-picture" aria-label="The simple picture">
+        <p class="bicam-label">The simple picture</p>
+        <div class="bicam-icon-grid bicam-icon-grid-cuts" aria-hidden="true">
+          {% for icon in range(end=20) %}<span>✂️</span>{% endfor %}
+        </div>
+        <p class="bicam-takeaway"><strong>20 of 20</strong> were foreign-assisted</p>
+        <p class="bicam-note">These are the House-funded DPWH project lines that the Senate raised and bicam then cut. Every one ended below its House amount, too.</p>
+      </section>
+      <section class="bicam-detail" aria-labelledby="foreign-cuts-chart-title">
+        <p class="bicam-label">Explore the detail</p>
+        <h3 id="foreign-cuts-chart-title">Total funding for the same 20 project lines</h3>
+        <ul class="bicam-amount-bars">
+          <li>
+            <span>House bill</span><strong>₱36.90B</strong>
+            <span class="bicam-track" aria-hidden="true"><i class="bicam-restored" style="--share:56.75%"></i></span>
+          </li>
+          <li>
+            <span>Senate bill</span><strong>₱65.03B</strong>
+            <span class="bicam-track" aria-hidden="true"><i class="bicam-senate" style="--share:100%"></i></span>
+          </li>
+          <li>
+            <span>Bicam report</span><strong>₱13.55B</strong>
+            <span class="bicam-track" aria-hidden="true"><i class="bicam-cut" style="--share:20.83%"></i></span>
+          </li>
+        </ul>
+        <p class="bicam-note">Bicam cut <strong>₱51.49B</strong> from the Senate total. Laguna Lakeshore Road Network Phase I and the Bataan–Cavite Interlink Bridge accounted for ₱31.66B of the cut.</p>
+        <a class="bicam-link" href="https://research.bettergov.ph/static/nep-preview/bicam-dpwh-restorations.html?records=dpwh&amp;pattern=down#budget-reversals">See all 20 project lines on Research →</a>
       </section>
     </div>
   </article>

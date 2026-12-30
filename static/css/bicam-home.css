@@ -21,6 +21,7 @@ a:focus-visible { outline: 3px solid #aa6700; outline-offset: 3px; }
 }
 .bicam-story {
     overflow: hidden;
+    scroll-margin-top: 80px;
     border: 1px solid var(--line);
     border-radius: 14px;
     background: white;
@@ -64,6 +65,14 @@ a:focus-visible { outline: 3px solid #aa6700; outline-offset: 3px; }
     font-size: clamp(1rem, 3.6vw, 1.8rem);
 }
 .bicam-icon-grid-houses { --tile-fill: var(--pale-blue); --tile-border: #cddbf6; }
+.bicam-icon-grid-cuts {
+    --tile-fill: #fff0ed;
+    --tile-border: #f0d7d2;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 5px;
+    max-width: 470px;
+}
+.bicam-icon-grid-cuts > span { border-radius: 7px; font-size: clamp(1rem, 3vw, 1.4rem); }
 .bicam-icon-grid > .bicam-icon-muted { background: #f0f3f8; border-color: var(--line); }
 .bicam-icon-grid > .bicam-icon-fraction {
     background: linear-gradient(90deg, var(--tile-fill) var(--filled), #f0f3f8 var(--filled));
@@ -104,6 +113,16 @@ a:focus-visible { outline: 3px solid #aa6700; outline-offset: 3px; }
 .bicam-gap { background: #b7c1d0; }
 .bicam-partial { background: #087a61; }
 .bicam-above, .bicam-senate { background: #b47900; }
+.bicam-cut { background: #ad363c; }
+.bicam-amount-bars { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.bicam-amount-bars li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 8px;
+    font-size: .88rem;
+    font-variant-numeric: tabular-nums;
+}
+.bicam-amount-bars .bicam-track { grid-column: 1 / -1; height: 9px; }
 .bicam-breakdown { margin: 8px 0 0; }
 .bicam-breakdown dt i, .bicam-legend i { display: inline-block; height: 10px; width: 10px; margin-right: 6px; border-radius: 2px; }
 .bicam-comparison + .bicam-comparison { margin-top: 14px; }
@@ -123,4 +142,5 @@ a:focus-visible { outline: 3px solid #aa6700; outline-offset: 3px; }
 @media (max-width: 460px) {
     .bicam-icon-comparison .bicam-icon-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
     .bicam-icon-comparison .bicam-icon-grid > span { font-size: 1.35rem; }
+    .bicam-icon-grid-cuts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }

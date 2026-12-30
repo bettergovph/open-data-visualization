@@ -13,6 +13,7 @@ const pageSize = 25;
 const sorts = {
   retained: (a, b) => b.retained_php - a.retained_php,
   bicam: (a, b) => b.bicam_php - a.bicam_php,
+  increase: (a, b) => b.bicam_increase_php - a.bicam_increase_php,
   title: (a, b) => a.title.localeCompare(b.title, "en-PH"),
 };
 
@@ -29,22 +30,33 @@ function source(label, url) {
   return link;
 }
 
-function projectRow(project) {
+function projectRow(project, isHouse) {
   const row = element("tr");
   const title = element("th", project.title, "project-title");
   title.scope = "row";
   title.append(element("small", [project.region, project.office, project.program].join(" · ")), element("small", project.id));
   const links = element("td", undefined, "report-sources");
-  links.append(source("Senate PDF", project.senate_pdf), source("Bicam PDF", project.bicam_pdf));
-  row.append(title, element("td", pesos(project.senate_php), "amount"),
-    element("td", pesos(project.bicam_php), "amount"), element("td", pesos(project.retained_php), "amount"), links);
+  if (project.house_pdf) links.append(source("House PDF", project.house_pdf));
+  links.append(source("Senate PDF", project.senate_pdf));
+  if (project.bicam_pdf) links.append(source("Bicam PDF", project.bicam_pdf));
+  row.append(title);
+  if (isHouse) row.append(element("td", pesos(project.house_php), "amount"));
+  row.append(element("td", pesos(project.senate_php), "amount"), element("td", pesos(project.bicam_php), "amount"));
+  if (isHouse) {
+    row.append(element("td", "+" + pesos(project.bicam_increase_php), "amount"), element("td", project.outcome));
+  } else {
+    row.append(element("td", pesos(project.retained_php), "amount"));
+  }
+  row.append(links);
   return row;
 }
 
-function start(rows) {
+function start(rows, isHouse) {
   const query = get("query");
   const groupBy = get("group-by");
   const filters = { region: get("region"), program: get("program") };
+  const amountKey = isHouse ? "bicam_php" : "retained_php";
+  const amountLabel = isHouse ? " in bicam" : " retained";
   let page = 0;
 
   for (const [field, select] of Object.entries(filters)) {
@@ -62,9 +74,9 @@ function start(rows) {
     const pages = Math.ceil(filtered.length / pageSize);
     const shown = filtered.slice(page * pageSize, (page + 1) * pageSize);
     get("results").textContent = filtered.length
-      ? countLabel(filtered.length) + " · " + pesos(filtered.reduce((total, row) => total + row.retained_php, 0)) + " retained"
+      ? countLabel(filtered.length) + " · " + pesos(filtered.reduce((total, row) => total + row[amountKey], 0)) + amountLabel
       : "No project lines match the search and filters.";
-    get("project-rows").replaceChildren(...shown.map(projectRow));
+    get("project-rows").replaceChildren(...shown.map((project) => projectRow(project, isHouse)));
     get("project-table").hidden = !shown.length;
     get("pagination").hidden = pages <= 1;
     get("page-number").textContent = "Page " + (page + 1) + " of " + pages;
@@ -84,7 +96,7 @@ function start(rows) {
       const label = row[field];
       if (!groups.has(label)) groups.set(label, { label, count: 0, amount: 0 });
       const group = groups.get(label);
-      group.amount += row.retained_php;
+      group.amount += row[amountKey];
       group.count += 1;
     }
     const ordered = [...groups.values()].sort((a, b) => b.amount - a.amount);
@@ -126,10 +138,11 @@ function start(rows) {
 
 async function load() {
   try {
-    const response = await fetch(document.querySelector("main[data-source]").dataset.source);
+    const config = document.querySelector("main[data-source]").dataset;
+    const response = await fetch(config.source);
     if (!response.ok) throw new Error("Could not load the project data");
     const { rows } = await response.json();
-    start(rows);
+    start(rows, config.cohort === "house");
     get("load-status").hidden = true;
     get("report").hidden = false;
     if (location.hash === "#line-items") get("line-items").scrollIntoView();
