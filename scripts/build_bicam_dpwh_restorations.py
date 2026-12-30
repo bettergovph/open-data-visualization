@@ -1,10 +1,14 @@
 """Publish the House-added DPWH projects that the Senate cut or reduced."""
 
 import argparse
+from collections import Counter, defaultdict
 import csv
+from decimal import Decimal
 import io
 import json
 from pathlib import Path
+import re
+import unicodedata
 from zipfile import ZipFile
 
 OUTPUT = Path(__file__).resolve().parents[1] / "static/nep-preview/bicam-dpwh-restorations.json"
@@ -45,13 +49,42 @@ def collect_pages(pages):
     return rows
 
 
-def build(archive, comparison_dir, index_path, approved_paths):
+def house_document_matches(index_path, baseline):
+    def key(title, amount):
+        return ("".join(unicodedata.normalize("NFKC", title).casefold().split()), Decimal(amount))
+
+    house_keys = {
+        row["id"]: key(row.get("house_title") or row["title"], row["house_php"])
+        for row in baseline.values() if row["kind"] == "project" and row["house_php"] > 0
+    }
+    house_counts = Counter(house_keys.values())
+    portal_rows = defaultdict(list)
+    for row in read_json(index_path):
+        if row["title"] and row["amount_php"] is not None:
+            portal_rows[key(row["title"], row["amount_php"])].append(row)
+
+    matches = {}
+    for project_id, title_amount in house_keys.items():
+        candidates = portal_rows.get(title_amount, [])
+        if house_counts[title_amount] != 1 or len(candidates) != 1:
+            continue
+        record, = candidates
+        code = record["code"]
+        downloads = sum(document["status"] == "downloaded" for document in record["documents"])
+        assert downloads == record["downloaded_count"]
+        if downloads and code and re.fullmatch(r"2027DPWH-HGAB-\d+", code):
+            matches[project_id] = {"code": code, "files": downloads}
+    return matches
+
+
+def build(archive, comparison_dir, index_path, approved_paths, house_documents=None):
     all_house_added = read_projects(archive)
     reduced = [
         row for row in all_house_added
         if int(row["senate_php"] or 0) < int(row["house_php"] or 0)
     ]
     baseline = collect_pages([read_json(path) for path in sorted(comparison_dir.glob("*.json"))])
+    document_matches = house_document_matches(house_documents, baseline) if house_documents else {}
     approved_pages = [read_json(path) for path in approved_paths]
     approved = collect_pages(approved_pages)
     index = read_json(index_path)
@@ -74,6 +107,8 @@ def build(archive, comparison_dir, index_path, approved_paths):
             "program": program, "subprogram": subprogram, "house_php": house, "senate_php": senate,
             "house_url": source["house_pdf_url"], "senate_url": source["senate_pdf_url"],
         })
+        if id in document_matches:
+            rows[-1]["house_documents"] = document_matches[id]
         if id in approved:
             decision = approved[id]
             assert decision["house_php"] == house and decision["senate_php"] == senate
@@ -107,7 +142,8 @@ if __name__ == "__main__":
     parser.add_argument("comparison_dir", type=Path, help="All saved BetterGov DPWH comparison API pages")
     parser.add_argument("bicam_index", type=Path, help="Bicam summary API response")
     parser.add_argument("approved_pages", nargs="+", type=Path, help="Complete ratified DPWH pages, or legacy decided=true pages, in order")
+    parser.add_argument("--house-documents", type=Path, help="House transparency archive download_index.json")
     args = parser.parse_args()
-    payload = build(args.archive, args.comparison_dir, args.bicam_index, args.approved_pages)
+    payload = build(args.archive, args.comparison_dir, args.bicam_index, args.approved_pages, args.house_documents)
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"{len(payload['rows']):,} cut or reduced; {len(payload['decisions']):,} posted bicam amounts.")

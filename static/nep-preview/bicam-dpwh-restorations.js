@@ -154,6 +154,10 @@ function asRow(project) {
     externalLink("Senate PDF", project.senate_url),
     externalLink("BetterGov comparison", dataset.department.url + "?item=" + encodeURIComponent(project.id)));
   if (project.decision?.report_url) links.append(externalLink("Bicam report PDF", project.decision.report_url));
+  if (project.house_documents) {
+    const {code, files} = project.house_documents;
+    title.append(node("span", code + " · " + number.format(files) + (files === 1 ? " archived House file" : " archived House files"), "project-meta"));
+  }
   row.append(title, node("td", pesos(project.house_php), "amount"),
     node("td", pesos(project.senate_php), "amount"),
     node("td", project.bicam === null ? "—" : pesos(project.bicam), "amount"),
@@ -176,7 +180,7 @@ function renderProjects() {
   const filtered = projects.filter((row) =>
     (!region || row.region === region) &&
     (!outcome || (outcome === "raised" ? row.change > 0 : row.outcome === outcome)) &&
-    (!query || normalize([row.title, row.office, row.program, row.subprogram, row.id].join(" ")).includes(query))
+    (!query || normalize([row.title, row.office, row.program, row.subprogram, row.id, row.house_documents?.code].join(" ")).includes(query))
   ).sort(comparators[get("sort").value]);
   const pages = Math.ceil(filtered.length / pageSize);
   page = Math.min(page, Math.max(0, pages - 1));
