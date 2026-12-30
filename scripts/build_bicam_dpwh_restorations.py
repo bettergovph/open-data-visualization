@@ -76,14 +76,24 @@ def build(archive, comparison_dir, index_path, approved_paths):
         })
         if id in approved:
             decision = approved[id]
-            assert decision["status"] in APPROVED and decision["approved"]
             assert decision["house_php"] == house and decision["senate_php"] == senate
-            decisions[id] = {key: decision[key] for key in ("status", "bicam_php", "approved_at")}
+            if index["meta"].get("final"):
+                assert decision["kind"] == "project" and decision["bicam_php"] >= 0
+                assert decision["status"] == ("changed" if decision["bicam_php"] != house else "unchanged")
+                decisions[id] = {
+                    "status": decision["status"], "bicam_php": decision["bicam_php"],
+                    "report_url": decision.get("pdf_pages", {}).get("bicam"),
+                }
+            else:
+                assert decision["status"] in APPROVED and decision["approved"]
+                decisions[id] = {key: decision[key] for key in ("status", "bicam_php", "approved_at")}
+    if index["meta"].get("final"):
+        assert len(decisions) == len(rows)
 
     assert len(rows) == len({row["id"] for row in rows})
     assert rows and len(all_house_added) >= len(rows)
     return {
-        "meta": {**{key: index["meta"][key] for key in REVISIONS},
+        "meta": {**{key: index["meta"][key] for key in REVISIONS}, "final": index["meta"].get("final", False),
                  "notice": index["meta"]["notice"], "fiscal_year": 2027},
         "department": {key: department[key] for key in
                        ("house_php", "senate_php", "bicam_php", "posting_delayed", "api_url", "url")},
@@ -96,7 +106,7 @@ if __name__ == "__main__":
     parser.add_argument("archive", type=Path, help="BetterGov Senate third-reading dataset ZIP")
     parser.add_argument("comparison_dir", type=Path, help="All saved BetterGov DPWH comparison API pages")
     parser.add_argument("bicam_index", type=Path, help="Bicam summary API response")
-    parser.add_argument("approved_pages", nargs="+", type=Path, help="Complete decided=true DPWH pages, in order")
+    parser.add_argument("approved_pages", nargs="+", type=Path, help="Complete ratified DPWH pages, or legacy decided=true pages, in order")
     args = parser.parse_args()
     payload = build(args.archive, args.comparison_dir, args.bicam_index, args.approved_pages)
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")

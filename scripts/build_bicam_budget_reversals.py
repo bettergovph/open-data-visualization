@@ -63,10 +63,46 @@ def build(directory, *, include_all=False):
     return {"last_decision_at": index["meta"]["last_decision_at"], "rows": rows}
 
 
+def build_ratified(directory):
+    index = read_json(directory / "index.json")
+    meta = index["meta"]
+    assert meta == read_json(directory / "index-end.json")["meta"] and meta["final"]
+    rows = []
+    for dept in index["data"]["departments"]:
+        pages = [read_json(path) for path in sorted((directory / dept["id"]).glob("*.json"))]
+        assert pages and all(page["data"]["id"] == dept["id"] for page in pages)
+        assert all(page["meta"] == meta for page in pages)
+        records = all_page_rows(pages)
+        id_counts = Counter(row["id"] for row in records)
+        for row in records:
+            house, senate, bicam = (row[key] for key in ("house_php", "senate_php", "bicam_php"))
+            if house == senate == bicam or row.get("only_in") == "rest" or row.get("set_by_projects") or min(house, senate, bicam) < 0:
+                continue
+            item = {
+                "id": row["id"], "department": dept["name"], "department_url": dept["url"],
+                "agency": row["agency"], "title": row.get("title"), "kind": row["kind"],
+                "headings": row["headings"], "class": row.get("expense_class"),
+                "house_php": house, "senate_php": senate, "bicam_php": bicam,
+            }
+            if id_counts[row["id"]] > 1:
+                item["source_conflict"] = True
+            elif report_url := row.get("pdf_pages", {}).get("bicam"):
+                item["report_url"] = report_url
+            rows.append(item)
+    rows.sort(key=lambda row: -abs(row["bicam_php"] - row["senate_php"]))
+    return {**{key: meta[key] for key in REVISIONS}, "rows": rows}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot_dir", type=Path, help="Summary and all posted, House–Senate-differing department pages")
+    parser.add_argument("--ratified", action="store_true", help="Use complete committee report department pages")
     args = parser.parse_args()
-    payload = build(args.snapshot_dir)
-    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    print(f"{len(payload['rows']):,} posted bicam reversals.")
+    if args.ratified:
+        payload = build_ratified(args.snapshot_dir)
+        output = OUTPUT.with_name("bicam-posted-comparison.json")
+    else:
+        payload = build(args.snapshot_dir)
+        output = OUTPUT
+    output.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"{len(payload['rows']):,} budget records.")
