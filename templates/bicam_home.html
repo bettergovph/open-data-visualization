@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BICAM · BetterGovPH Visualizations</title>
+  <meta name="description" content="See what bicam restored, kept, or cut in the FY2027 DPWH budget.">
+  <link rel="stylesheet" href="/static/css/bicam-home.css">
+</head>
+<body>
+{% set topic_nav_active = "bicam" %}
+{% set topic_title_id = "bicam-title" %}
+{% set topic_kicker = "BetterGovPH · FY2027 budget" %}
+{% set topic_title = "What did bicam bring back?" %}
+{% set topic_deck = "The Senate cut the public works budget. See how much came back, which projects returned to their House amounts, and where the Senate’s changes held." %}
+{% set topic_badges = ["DPWH", "Bicam report ratified December 23, 2026"] %}
+{% set topic_snapshot_index = -1 %}
+{% include "visualizations_topic_header.html" %}
+<main class="bicam-content">
+  <article class="bicam-story" aria-labelledby="net-cut-title">
+    <header><h2 id="net-cut-title">Nearly ₱9 of every ₱10 cut came back</h2></header>
+    <div class="bicam-pair">
+      <section class="bicam-picture" aria-label="The simple picture">
+        <p class="bicam-label">The simple picture</p>
+        <div class="bicam-coin-grid" aria-hidden="true">
+          <span>🪙</span><span>🪙</span><span>🪙</span><span>🪙</span><span>🪙</span>
+          <span>🪙</span><span>🪙</span><span>🪙</span><span>🪙</span><span>🕳️</span>
+        </div>
+        <p class="bicam-takeaway"><strong>89.3%</strong> of the Senate’s net cut was reversed</p>
+        <p class="bicam-note">Bicam added back ₱42.33 billion to the department budget.</p>
+      </section>
+      <section class="bicam-detail" aria-labelledby="budget-chart-title">
+        <p class="bicam-label">Explore the detail</p>
+        <h3 id="budget-chart-title">The DPWH budget at each stage</h3>
+        <ol class="bicam-stages">
+          <li><span>House bill</span><strong>₱654.10B</strong></li>
+          <li><span>Senate bill <small>−₱47.37B</small></span><strong>₱606.73B</strong></li>
+          <li><span>Ratified bicam report <small>+₱42.33B</small></span><strong>₱649.06B</strong></li>
+        </ol>
+        <div class="bicam-track" aria-hidden="true"><i class="bicam-restored" style="--share:89.35%"></i><i class="bicam-gap" style="--share:10.65%"></i></div>
+        <p class="bicam-note">Of the ₱47.37B net cut, ₱42.33B came back and ₱5.05B remained below the House bill. Figures are rounded.</p>
+        <a class="bicam-link" href="https://research.bettergov.ph/static/nep-preview/bicam-dpwh-restorations.html#dpwh-budget-path">See the full budget timeline on Research →</a>
+      </section>
+    </div>
+  </article>
+  <article class="bicam-story" aria-labelledby="house-restorations-title">
+    <header><h2 id="house-restorations-title">Thousands of House additions got their original amounts back</h2></header>
+    <div class="bicam-pair">
+      <section class="bicam-picture" aria-label="The simple picture">
+        <p class="bicam-label">The simple picture</p>
+        <ol class="bicam-emoji-flow">
+          <li><span aria-hidden="true">📋</span>House added</li>
+          <li><span aria-hidden="true">✂️</span>Senate cut</li>
+          <li><span aria-hidden="true">🏗️</span>Bicam restored</li>
+        </ol>
+        <p class="bicam-takeaway"><strong>2,964</strong> projects returned to the exact House amount</p>
+        <p class="bicam-note">That’s 96.3% of the 3,079 House additions the Senate cut or reduced.</p>
+      </section>
+      <section class="bicam-detail" aria-labelledby="house-chart-title">
+        <p class="bicam-label">Explore the detail</p>
+        <h3 id="house-chart-title">What happened to the 3,079 Senate-cut House additions?</h3>
+        <div class="bicam-track" aria-hidden="true"><i class="bicam-restored" style="--share:96.27%"></i><i class="bicam-gap" style="--share:2.89%"></i><i class="bicam-partial" style="--share:.42%"></i><i class="bicam-above" style="--share:.42%"></i></div>
+        <dl class="bicam-breakdown">
+          <div><dt><i class="bicam-restored" aria-hidden="true"></i>Exact House amount</dt><dd>2,964</dd></div>
+          <div><dt><i class="bicam-gap" aria-hidden="true"></i>Stayed at the Senate amount</dt><dd>89</dd></div>
+          <div><dt><i class="bicam-partial" aria-hidden="true"></i>Partly restored</dt><dd>13</dd></div>
+          <div><dt><i class="bicam-above" aria-hidden="true"></i>Above the House amount</dt><dd>13</dd></div>
+        </dl>
+        <p class="bicam-note">Bicam added ₱79.89B above Senate amounts across the 2,990 projects it raised.</p>
+        <a class="bicam-link" href="https://research.bettergov.ph/static/nep-preview/bicam-dpwh-restorations.html#projects">Browse the project list and documents on Research →</a>
+      </section>
+    </div>
+  </article>
+  <article class="bicam-story" aria-labelledby="chambers-title">
+    <header><h2 id="chambers-title">Bicam often kept the higher amount</h2></header>
+    <div class="bicam-pair">
+      <section class="bicam-picture" aria-label="The simple picture">
+        <p class="bicam-label">The simple picture</p>
+        <div class="bicam-votes">
+          <div><span aria-hidden="true">✂️</span><p>When the Senate cut a project</p><strong>Usually closer to the House bill</strong></div>
+          <div><span aria-hidden="true">📈</span><p>When the Senate raised a project</p><strong>Usually closer to the Senate bill</strong></div>
+        </div>
+        <p class="bicam-note">Bicam restored most Senate cuts while keeping much of what the Senate added.</p>
+      </section>
+      <section class="bicam-detail" aria-labelledby="chamber-chart-title">
+        <p class="bicam-label">Explore the detail</p>
+        <h3 id="chamber-chart-title">Which bill was closer to the bicam amount?</h3>
+        <div class="bicam-comparison">
+          <h4>Senate cut the project <small>3,544 project lines</small></h4>
+          <div class="bicam-track" aria-hidden="true"><i class="bicam-restored" style="--share:93.03%"></i><i class="bicam-senate" style="--share:6.80%"></i><i class="bicam-gap" style="--share:.17%"></i></div>
+          <p><strong>3,297 House (93.0%)</strong> · 241 Senate · 6 tied</p>
+        </div>
+        <div class="bicam-comparison">
+          <h4>Senate raised the project <small>1,112 project lines</small></h4>
+          <div class="bicam-track" aria-hidden="true"><i class="bicam-restored" style="--share:2.52%"></i><i class="bicam-senate" style="--share:97.30%"></i><i class="bicam-gap" style="--share:.18%"></i></div>
+          <p>28 House · <strong>1,082 Senate (97.3%)</strong> · 2 tied</p>
+        </div>
+        <ul class="bicam-legend" aria-hidden="true"><li><i class="bicam-restored"></i>Closer to House</li><li><i class="bicam-senate"></i>Closer to Senate</li><li><i class="bicam-gap"></i>Tie</li></ul>
+        <p class="bicam-note">“Closer” means the smaller peso gap from the bicam amount. Each bar covers projects whose House and Senate amounts differed in the stated direction.</p>
+        <a class="bicam-link" href="https://research.bettergov.ph/static/nep-preview/bicam-dpwh-restorations.html#budget-reversals">Explore project and program reversals on Research →</a>
+      </section>
+    </div>
+  </article>
+  <footer class="bicam-footer">
+    <p>Figures compare proposed appropriations and the ratified bicam report. The hearings document the reasons conferees gave for the changes.</p>
+    <a href="https://budget.bettergov.ph/bicam/2027/dpwh?view=projects">Ratified DPWH project data</a>
+    <a href="https://research.bettergov.ph/static/nep-preview/bicam-dpwh-restorations.html">Full analysis on BetterGov Research</a>
+  </footer>
+</main>
+</body>
+</html>

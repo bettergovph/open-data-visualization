@@ -468,6 +468,14 @@ async fn fmr_home(req: HttpRequest) -> Result<HttpResponse, ActixError> {
     Ok(HttpResponse::Ok().content_type("text/html").body(rendered))
 }
 
+async fn bicam_home() -> Result<HttpResponse, ActixError> {
+    let tera = Tera::new("templates/**/*").map_err(actix_web::error::ErrorInternalServerError)?;
+    let rendered = tera
+        .render("bicam_home.html", &Context::new())
+        .map_err(actix_web::error::ErrorInternalServerError)?;
+    Ok(HttpResponse::Ok().content_type("text/html").body(rendered))
+}
+
 async fn philgeps_fy2027() -> Result<HttpResponse, ActixError> {
     let file = open_non_symlink_file("static/nep-preview/philgeps-data.json")
         .map_err(actix_web::error::ErrorServiceUnavailable)?;
@@ -1022,6 +1030,7 @@ async fn main() -> std::io::Result<()> {
             .service(web::resource("/roads-bridges").to(roads_bridges_home))
             .service(web::resource("/flood-control").to(flood_control_home))
             .service(web::resource("/fmr").to(fmr_home))
+            .service(web::resource("/bicam").route(web::get().to(bicam_home)))
             .service(web::resource("/connectivity").to(connectivity_home))
             .service(web::resource("/philgeps/fy2027").route(web::get().to(philgeps_fy2027)))
         .service(web::resource("/philgeps").to(contractors))
