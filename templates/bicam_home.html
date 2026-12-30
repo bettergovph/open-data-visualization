@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BICAM · BetterGovPH Visualizations</title>
   <meta name="description" content="See what bicam restored, kept, or cut in the FY2027 DPWH budget.">
-  <link rel="stylesheet" href="/static/css/bicam-home.css">
+  <link rel="stylesheet" href="/static/css/bicam-home.css?v=7fa17b2b1b4b">
 </head>
 <body>
 {% set topic_nav_active = "bicam" %}
@@ -22,9 +22,9 @@
     <div class="bicam-pair">
       <section class="bicam-picture" aria-label="The simple picture">
         <p class="bicam-label">The simple picture</p>
-        <div class="bicam-coin-grid" aria-hidden="true">
+        <div class="bicam-icon-grid" aria-hidden="true">
           <span>🪙</span><span>🪙</span><span>🪙</span><span>🪙</span><span>🪙</span>
-          <span>🪙</span><span>🪙</span><span>🪙</span><span>🪙</span><span>🕳️</span>
+          <span>🪙</span><span>🪙</span><span>🪙</span><span>🪙</span><span class="bicam-icon-muted">🕳️</span>
         </div>
         <p class="bicam-takeaway"><strong>89.3%</strong> of the Senate’s net cut was reversed</p>
         <p class="bicam-note">Bicam added back ₱42.33 billion to the department budget.</p>
@@ -48,13 +48,12 @@
     <div class="bicam-pair">
       <section class="bicam-picture" aria-label="The simple picture">
         <p class="bicam-label">The simple picture</p>
-        <ol class="bicam-emoji-flow">
-          <li><span aria-hidden="true">📋</span>House added</li>
-          <li><span aria-hidden="true">✂️</span>Senate cut</li>
-          <li><span aria-hidden="true">🏗️</span>Bicam restored</li>
-        </ol>
-        <p class="bicam-takeaway"><strong>2,964</strong> projects returned to the exact House amount</p>
-        <p class="bicam-note">That’s 96.3% of the 3,079 House additions the Senate cut or reduced.</p>
+        <div class="bicam-icon-grid bicam-icon-grid-houses" aria-hidden="true">
+          {% for icon in range(end=9) %}<span>🏠</span>{% endfor %}
+          <span class="bicam-icon-fraction" style="--filled:63%"><i>🏠</i><b>🏠</b></span>
+        </div>
+        <p class="bicam-takeaway"><strong>96.3%</strong> returned to the exact House amount</p>
+        <p class="bicam-note">That’s 2,964 of the 3,079 House additions the Senate cut or reduced.</p>
       </section>
       <section class="bicam-detail" aria-labelledby="house-chart-title">
         <p class="bicam-label">Explore the detail</p>
@@ -76,11 +75,19 @@
     <div class="bicam-pair">
       <section class="bicam-picture" aria-label="The simple picture">
         <p class="bicam-label">The simple picture</p>
-        <div class="bicam-votes">
-          <div><span aria-hidden="true">✂️</span><p>When the Senate cut a project</p><strong>Usually closer to the House bill</strong></div>
-          <div><span aria-hidden="true">📈</span><p>When the Senate raised a project</p><strong>Usually closer to the Senate bill</strong></div>
+        <div class="bicam-icon-comparison">
+          <p>Senate cut the project <strong>93.0% closer to House</strong></p>
+          <div class="bicam-icon-grid bicam-icon-grid-houses" aria-hidden="true">
+            {% for icon in range(end=9) %}<span>🏠</span>{% endfor %}
+            <span class="bicam-icon-fraction" style="--filled:30%"><i class="bicam-icon-remainder">✂️</i><b>🏠</b></span>
+          </div>
+          <p>Senate raised the project <strong>97.3% closer to Senate</strong></p>
+          <div class="bicam-icon-grid bicam-icon-grid-money" aria-hidden="true">
+            {% for icon in range(end=9) %}<span>💰</span>{% endfor %}
+            <span class="bicam-icon-fraction" style="--filled:73%"><i>💰</i><b>💰</b></span>
+          </div>
         </div>
-        <p class="bicam-note">Bicam restored most Senate cuts while keeping much of what the Senate added.</p>
+        <p class="bicam-note">Each full icon represents 10% of its group.</p>
       </section>
       <section class="bicam-detail" aria-labelledby="chamber-chart-title">
         <p class="bicam-label">Explore the detail</p>
