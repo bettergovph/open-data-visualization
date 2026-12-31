@@ -6,7 +6,7 @@
   <title>DPWH NEP efficiency · BetterGov Research</title>
   <meta name="description" content="Track which executive-proposed DPWH project lines survive and which receive increases or cuts.">
   <link rel="stylesheet" href="senate-floor-proposals.css?v=8c53271c4dcc">
-  <link rel="stylesheet" href="dpwh-nep-retention.css">
+  <link rel="stylesheet" href="dpwh-nep-retention.css?v=79cbabe16748">
 </head>
 <body>
   <header class="masthead">
@@ -23,7 +23,8 @@
         <div><dt>Original lines with funding cuts</dt><dd>1,800</dd><small>₱204.06B below the NEP, including 1,540 zeroed lines</small></div>
         <div><dt>House and Senate additions per 100 original lines</dt><dd>35.5</dd><small>4,051 distinct lines worth ₱131.22B</small></div>
       </dl>
-      <p class="retention-links"><a href="#fy2016-2027">See all years</a> <a href="#fy2027">Follow the bills</a> <a href="#funding-changes">See funding increases and cuts</a> <a href="#fy2026">Compare with FY2026</a> <a href="#methodology">Read the methodology</a> <a href="bicam-dpwh-restorations.html">Bicam overview</a></p>
+      <p class="retention-note fap-callout"><strong>Every foreign-assisted project line survived. FY2026 cut 82.3% of the proposed funding, and FY2027 bicam cut 87.1%.</strong> <a href="#fy2026">See the flagship projects and funding cuts ↓</a></p>
+      <p class="retention-links"><a href="#fy2016-2027">See all years</a> <a href="#fy2027">Follow the bills</a> <a href="#funding-changes">See funding increases and cuts</a> <a href="#methodology">Read the methodology</a> <a href="bicam-dpwh-restorations.html">Bicam overview</a></p>
     </section>
 
     <section class="retention-panel" id="fy2016-2027" aria-labelledby="annual-title">
@@ -106,22 +107,41 @@
     </section>
 
     <section class="retention-panel" id="fy2026" aria-labelledby="historical-title">
-      <h2 id="historical-title">Every foreign-assisted line survived while most of its funding disappeared</h2>
-      <p>Every foreign-assisted line in the original executive proposals kept some funding at the stage shown in both years. The peso comparison shows how much funding those lines lost.</p>
-      <div class="retention-legend"><span>Lines still funded</span><span>Original pesos retained</span></div>
-      <ul class="retention-chart">
-        <li><h3>FY2026 signed GAA</h3><div class="retention-bars">
-          <div class="retention-bar"><span class="sr-only">Lines still funded</span><i style="--value:100%" aria-hidden="true"></i><strong>100%</strong></div>
-          <div class="retention-bar"><span class="sr-only">Original pesos retained</span><i style="--value:17.7%" aria-hidden="true"></i><strong>17.7%</strong></div>
-        </div></li>
-        <li><h3>FY2027 ratified bicam</h3><div class="retention-bars">
-          <div class="retention-bar"><span class="sr-only">Lines still funded</span><i style="--value:100%" aria-hidden="true"></i><strong>100%</strong></div>
-          <div class="retention-bar"><span class="sr-only">Original pesos retained</span><i style="--value:12.9%" aria-hidden="true"></i><strong>12.9%</strong></div>
-        </div></li>
+      <h2 id="historical-title">Foreign-assisted projects kept their lines and lost more than 80% of proposed funding</h2>
+      <p>Every originally funded line kept a positive amount in both years. The bars show what happened to the money on those lines in the DPWH project schedules.</p>
+      <ul class="fap-funding-chart">
+        <li>
+          <h3>FY2026 signed GAA <small>40 of 40 lines survived</small></h3>
+          <div class="fap-funding-bar" style="--kept:17.7%" aria-hidden="true"></div>
+          <div class="fap-funding-labels">
+            <span><strong>82.3% cut</strong> · ₱82.30B</span>
+            <span><strong>17.7% retained</strong> · ₱17.70B of ₱100.00B</span>
+          </div>
+        </li>
+        <li>
+          <h3>FY2027 ratified bicam <small>25 of 25 lines survived</small></h3>
+          <div class="fap-funding-bar" style="--kept:12.9%" aria-hidden="true"></div>
+          <div class="fap-funding-labels">
+            <span><strong>87.1% cut</strong> · ₱102.61B</span>
+            <span><strong>12.9% retained</strong> · ₱15.14B of ₱117.75B</span>
+          </div>
+        </li>
       </ul>
-      <p><strong>FY2026.</strong> The 40 foreign-assisted project lines went from ₱100.00B in the original NEP to ₱17.70B in the signed GAA. Each kept a positive amount below its original proposal. The executive itself also revised the overall DPWH proposal in September 2025, so the change from the original FY2026 NEP covers executive and legislative revisions. <a href="dpwh-nep-retention-fy2026-fap.csv" download>Download the 40 matched lines</a> · <a href="https://pco.gov.ph/news_releases/dpwh-budget-cut-by-p252b-after-pbbms-review-order/">Presidential Communications Office on the revision</a></p>
-      <p><strong>FY2027.</strong> The 25 originally funded foreign-assisted lines went from ₱117.75B to ₱15.14B in bicam. Their ₱102.61B reduction accounts for about half of the ₱204.06B in original DPWH project funding that did not carry over. The other project lines retained 77.7% of their original funding. <a href="bicam-dpwh-restorations.html?records=dpwh&amp;pattern=down#budget-reversals">See the 20 House-funded foreign-assisted lines that bicam cut from the Senate bill</a></p>
-      <p class="retention-note">The FY2026 crosswalk covers the full foreign-assisted schedule. The annual archive screen reports local project matches above.</p>
+      <h3 id="flagship-funding-title">Two flagship projects account for ₱49.21B of the FY2026 cut</h3>
+      <div class="table-wrap" role="region" aria-labelledby="flagship-funding-title" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Project</th><th scope="col" class="amount">Original NEP</th><th scope="col" class="amount">Signed GAA</th><th scope="col" class="amount">Funding cut</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Bataan–Cavite Interlink Bridge</th><td class="amount">₱27.94B</td><td class="amount">₱866.36M</td><td class="amount">96.9%</td></tr>
+            <tr><th scope="row">Laguna Lakeshore Road Network Phase I</th><td class="amount">₱22.89B</td><td class="amount">₱757.98M</td><td class="amount">96.7%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The President’s FY2026 budget message listed both as priority infrastructure flagship projects. Together, they account for about 60% of the cut across the 40 foreign-assisted lines. <a href="https://www.dbm.gov.ph/wp-content/uploads/Our%20Budget/2026/2026-President%27s-Budget-Message.pdf#page=30">President’s budget message</a> · <a href="dpwh-nep-retention-fy2026-fap.csv" download>Download the 40 matched lines</a></p>
+      <h3 class="fap-context-title">What lender oversight adds</h3>
+      <p>ADB’s bridge documents set out procurement and anticorruption requirements. For Laguna Lakeshore, ADB flagged delays in Philippine counterpart funding and called for evidence that sufficient budget had been released. These cuts warrant a project-level accounting of where funding was placed, what was released, and which work the resulting budget could support. <a href="https://www.adb.org/sites/default/files/project-documents/52310/52310-001-rrp-en.pdf#page=24">ADB bridge safeguards</a> · <a href="https://www.adb.org/sites/default/files/project-documents/52321/52321-001-fam-en.pdf#page=15">ADB Laguna funding and oversight requirements</a></p>
+      <p class="retention-note">These are annual appropriations on the matched DPWH lines. DBM says some foreign-assisted project funding can sit under Unprogrammed Appropriations, subject to release conditions. The FY2026 comparison starts from the original NEP and spans the executive’s revision and the legislative process. <a href="https://www.dbm.gov.ph/index.php/management-2/4312-sec-kim-billions-proposed-for-foreign-assisted-projects-do-not-mean-funds-have-been-released">DBM on foreign-assisted funding</a> · <a href="https://pco.gov.ph/news_releases/dpwh-budget-cut-by-p252b-after-pbbms-review-order/">Presidential Communications Office on the FY2026 revision</a></p>
+      <p>In FY2027, the ₱102.61B reduction accounts for about half of the ₱204.06B in original DPWH project funding that did not carry over. <a href="bicam-dpwh-restorations.html?records=dpwh&amp;pattern=down#budget-reversals">See the 20 House-funded foreign-assisted lines that bicam cut from the Senate bill</a></p>
     </section>
 
     <section class="retention-panel" id="methodology" aria-labelledby="method-title">

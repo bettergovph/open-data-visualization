@@ -83,3 +83,34 @@
   margin-top: .2rem;
 }
 .history-track i { display: block; width: var(--value); height: 100%; background: #1b629e; border-radius: inherit; }
+.fap-callout { margin-block: 0 14px; }
+.fap-funding-chart {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 22px;
+  padding: 0;
+  list-style: none;
+}
+.fap-funding-chart li {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.fap-funding-chart h3 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+.fap-funding-chart h3 small { color: var(--muted); font-weight: 600; }
+.fap-funding-bar {
+  height: 1rem;
+  margin-block: 10px 8px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #a23d32 calc(100% - var(--kept)), #087b66 0);
+}
+.fap-funding-labels { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.fap-funding-labels span:first-child strong { color: #983a31; }
+.fap-funding-labels span:last-child strong { color: #076f5d; }
+.fap-context-title { margin-top: 20px; }
