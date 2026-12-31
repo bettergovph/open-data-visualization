@@ -1,0 +1,73 @@
+.retention { max-width: 1000px; }
+.retention-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  margin-block: 22px 16px;
+}
+.retention-facts div {
+  padding: 14px 18px;
+  background: #e8f0f8;
+  border-top: 3px solid #6188af;
+  border-radius: 6px;
+}
+.retention-facts dt { font-weight: 650; color: var(--navy); }
+.retention-facts dd { margin: 0; font-size: 2rem; font-weight: 750; color: var(--navy); }
+.retention-facts small { color: var(--muted); font-size: .88rem; }
+.retention-links { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
+.retention-panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: clamp(16px, 3vw, 26px);
+  border-radius: 9px;
+  margin-bottom: 16px;
+  scroll-margin-top: 12px;
+}
+.retention-panel p { margin-block: 10px 0; }
+.retention-panel .table-wrap { margin-block: 14px; }
+.retention-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 14px; font-size: .9rem; }
+.retention-legend span::before {
+  content: "";
+  display: inline-block;
+  width: .72em;
+  height: .72em;
+  border-radius: 2px;
+  margin-right: .4em;
+  background: #1b629e;
+}
+.retention-legend span + span::before { background: #087b66; }
+.retention-chart { padding: 0; margin: 12px 0 16px; list-style: none; }
+.retention-chart li {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) 4fr;
+  align-items: center;
+  gap: 8px 14px;
+  padding-block: 9px;
+  border-top: 1px solid var(--line);
+}
+.retention-chart h3 { margin: 0; font-size: 1rem; }
+.retention-bar { display: grid; grid-template-columns: minmax(0, 1fr) 4em; gap: 9px; align-items: center; }
+.retention-bar i {
+  height: .72rem;
+  background: linear-gradient(to right, #1b629e var(--value), #eaf0f6 var(--value));
+  border-radius: 3px;
+}
+.retention-bar + .retention-bar i {
+  background: linear-gradient(to right, #087b66 var(--value), #eaf0f6 var(--value));
+}
+.retention-bar strong { text-align: right; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.retention-note { background: #edf3fa; border-left: 3px solid #6188af; padding: 10px 12px; }
+.retention-method { display: grid; gap: 10px; }
+.retention-method dt { color: var(--navy); font-weight: 700; }
+.retention-method dd { margin: 2px 0 0; }
+.retention .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .retention-chart li { grid-template-columns: 1fr; }
+}
