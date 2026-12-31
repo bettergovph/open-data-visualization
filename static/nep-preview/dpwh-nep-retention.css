@@ -271,3 +271,26 @@
 .svg-inbar { fill: #fff; font-size: 11px; font-weight: 700; }
 .section-chart-figure { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
 .section-chart-figure h3 { margin-bottom: 4px; }
+.answer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.answer-card {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left: 3.5px solid #6188af;
+  border-radius: 6px;
+  background: #f8fafc;
+}
+.answer-card.tone-green { border-left-color: #087b66; background: #f2f9f6; }
+.answer-card.tone-red { border-left-color: #a23d32; background: #fcf3f2; }
+.answer-card.tone-amber { border-left-color: #9a4e0a; background: #fcf6ef; }
+.answer-card.tone-purple { border-left-color: #793b91; background: #f7f2fa; }
+.answer-card h3 { font-size: .95rem; margin: 0 0 4px; color: var(--navy); }
+.answer-card p { font-size: .87rem; margin: 0; line-height: 1.4; }
+.answer-card a { display: inline-block; margin-top: 6px; font-size: .83rem; font-weight: 600; }
+.svg-matrix-lbl { fill: #102b50; font-size: 11.5px; font-weight: 650; }
+.svg-matrix-top { font-size: 10.5px; font-weight: 750; }
+.svg-matrix-sub { font-size: 9px; font-weight: 600; opacity: .9; }
