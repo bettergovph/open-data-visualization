@@ -6,7 +6,7 @@
   <title>DPWH NEP efficiency · BetterGov Research</title>
   <meta name="description" content="Track which executive-proposed DPWH project lines survive and which receive increases or cuts.">
   <link rel="stylesheet" href="senate-floor-proposals.css?v=8c53271c4dcc">
-  <link rel="stylesheet" href="dpwh-nep-retention.css?v=79cbabe16748">
+  <link rel="stylesheet" href="dpwh-nep-retention.css?v=7a756373d58c">
 </head>
 <body>
   <header class="masthead">
@@ -16,15 +16,76 @@
     <section class="intro" aria-labelledby="page-title">
       <p class="eyebrow">DPWH · FY2016–FY2027</p>
       <h1 id="page-title">How much of the President’s DPWH budget survived?</h1>
-      <p class="lead">About 87 of every 100 executive-proposed DPWH project lines kept funding in FY2027 bicam. The funding changed on 499 of the surviving lines.</p>
-      <dl class="retention-facts">
-        <div><dt>Original lines still funded</dt><dd>86.5%</dd><small>9,880 of 11,420</small></div>
-        <div><dt>Original lines with funding increases</dt><dd>239</dd><small>₱5.85B above the NEP</small></div>
-        <div><dt>Original lines with funding cuts</dt><dd>1,800</dd><small>₱204.06B below the NEP, including 1,540 zeroed lines</small></div>
-        <div><dt>House and Senate additions per 100 original lines</dt><dd>35.5</dd><small>4,051 distinct lines worth ₱131.22B</small></div>
+      <p class="lead">Track which of the 11,420 funded DPWH lines in the executive’s FY2027 proposal survived bicam, gained funding, or took a cut.</p>
+      <dl class="retention-facts outcome-facts">
+        <div><dt>NEP efficiency</dt><dd>86.5%</dd><small>9,880 of 11,420 original lines still funded</small><br><a href="#fy2027">Survival by stage ↓</a></div>
+        <div><dt>Funding winners</dt><dd>239 lines</dd><small>₱5.85B more than proposed</small><br><a href="#funding-winners">See the biggest increases ↓</a></div>
+        <div><dt>Funding losers</dt><dd>1,800 lines</dd><small>₱204.06B cut, including 1,540 lines zeroed</small><br><a href="#funding-losers">See the biggest cuts ↓</a></div>
       </dl>
       <p class="retention-note fap-callout"><strong>Every foreign-assisted project line survived. FY2026 cut 82.3% of the proposed funding, and FY2027 bicam cut 87.1%.</strong> <a href="#fy2026">See the flagship projects and funding cuts ↓</a></p>
-      <p class="retention-links"><a href="#fy2016-2027">See all years</a> <a href="#fy2027">Follow the bills</a> <a href="#funding-changes">See funding increases and cuts</a> <a href="#methodology">Read the methodology</a> <a href="bicam-dpwh-restorations.html">Bicam overview</a></p>
+      <p class="retention-links"><a href="#nep-deviation">Who moved the budget away from the NEP?</a> <a href="#presidential-action">Presidential action</a> <a href="#fy2016-2027">See all years</a> <a href="#zero-nep">See new funding outside the NEP</a> <a href="#methodology">Read the methodology</a> <a href="bicam-dpwh-restorations.html">Bicam overview</a></p>
+    </section>
+
+    <section class="retention-panel" id="fy2027" aria-labelledby="stages-title">
+      <h2 id="stages-title">FY2027 NEP efficiency, winners and losers by stage</h2>
+      <p>Every stage is compared with the same 11,420 funded lines in the original executive proposal. A line survives if it keeps any funding. The increase and cut amounts show how far those lines moved from their original amounts.</p>
+      <div class="table-wrap" role="region" aria-label="Survival and funding outcomes by FY2027 stage" tabindex="0">
+        <table class="funding-table stage-outcomes">
+          <thead><tr><th scope="col">Stage</th><th scope="col" class="amount">NEP efficiency</th><th scope="col" class="amount">Winners<br><small>Increased</small></th><th scope="col" class="amount">Unchanged</th><th scope="col" class="amount">Losers<br><small>Reduced or zeroed</small></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">House bill</th><td class="amount"><strong>88.3%</strong><small>10,079 still funded</small></td><td class="amount">203 <small>+₱5.02B</small></td><td class="amount">9,670</td><td class="amount">1,547 <small>206 reduced · 1,341 zeroed</small><small>−₱163.02B</small></td></tr>
+            <tr><th scope="row">Senate bill</th><td class="amount"><strong>84.4%</strong><small>9,640 still funded</small></td><td class="amount">161 <small>+₱4.15B</small></td><td class="amount">9,312</td><td class="amount">1,947 <small>167 reduced · 1,780 zeroed</small><small>−₱155.44B</small></td></tr>
+            <tr><th scope="row">Ratified bicam</th><td class="amount"><strong>86.5%</strong><small>9,880 still funded</small></td><td class="amount">239 <small>+₱5.85B</small></td><td class="amount">9,381</td><td class="amount">1,800 <small>260 reduced · 1,540 zeroed</small><small>−₱204.06B</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="retention-note">Bicam restored funding to 384 original lines that had gone to zero in the Senate bill and zeroed 144 others. Survival rose by 2.1 percentage points while the share of the original pesos retained on the same lines fell from 72.9% to 64.4%.</p>
+    </section>
+
+    <section class="retention-panel" id="nep-deviation" aria-labelledby="deviation-title">
+      <h2 id="deviation-title">The Senate moved closer to the NEP. Bicam moved farther away than the House.</h2>
+      <p>We add each line’s increase or cut in absolute pesos so changes on different lines cannot cancel out. This measure includes every project line in the comparison, including those with zero funding in the executive proposal.</p>
+      <ul class="retention-chart deviation-chart" aria-label="Total line-by-line difference from the original NEP">
+        <li><h3>House bill</h3><div class="retention-bar"><i style="--value:75.6%" aria-hidden="true"></i><strong>₱340.19B</strong></div></li>
+        <li><h3>Senate bill</h3><div class="retention-bar"><i style="--value:66.9%" aria-hidden="true"></i><strong>₱300.96B</strong></div></li>
+        <li><h3>Ratified bicam</h3><div class="retention-bar"><i style="--value:98.7%" aria-hidden="true"></i><strong>₱444.27B</strong></div></li>
+      </ul>
+      <ol class="deviation-stages">
+        <li><strong>House.</strong> The first published bill differed from the NEP on 7,943 project lines. It put ₱172.15B on 6,193 lines with zero NEP funding.</li>
+        <li><strong>Senate.</strong> Compared with the House, it brought 3,124 lines closer to their NEP amounts and moved 1,524 farther away. The overall difference shrank by ₱39.22B. Most of the narrowing came from reducing funding on lines that started at zero.</li>
+        <li><strong>Bicam.</strong> It returned 2,973 of the 3,124 Senate moves toward the NEP to the exact House amount. The total difference ended <strong>₱104.08B above the House’s, up 30.6%</strong>. Of the extra difference, ₱62.21B came from lines that started at zero and ₱41.87B came from lines funded in the NEP.</li>
+      </ol>
+      <p>Where the chambers disagreed on 4,656 lines, bicam picked the exact House amount on <strong>3,281 lines (70.5%)</strong> and the exact Senate amount on <strong>1,276 (27.4%)</strong>. It picked a different amount on the remaining 99. The printed bills show which version bicam matched. The Senate moved closer to the NEP in pesos even as its survival rate fell. <a href="dpwh-nep-retention-summary.csv" download>Download the stage calculations</a> · <a href="https://budget.bettergov.ph/bicam/2027/dpwh?view=projects">Source project comparison</a></p>
+    </section>
+
+    <section class="retention-panel" id="presidential-action" aria-labelledby="presidential-title">
+      <h2 id="presidential-title">The President’s decision is still pending</h2>
+      <p>As of <time datetime="2026-12-31">December 31, 2026</time>, the Office of the President was reviewing the enrolled FY2027 bill. Earlier in December, Marcos said he wanted the final version to stay as close as possible to his administration’s NEP. <a href="https://www.pna.gov.ph/article/palace-assures-continued-services-as-marcos-reviews-p72-t-2027-budget">December 31 status</a> · <a href="https://pco.gov.ph/news_releases/pbbm-confident-of-the-timely-passage-of-2027-national-budget/">Marcos’s stated preference</a></p>
+      <p>The signed GAA and any line-item vetoes will show which deviations from his proposal he allowed to take effect. A signature approves the spending bill as a whole, with any vetoes applied. Assessing his preference for individual changes also requires his statements and veto decisions. <a href="https://www.dbm.gov.ph/index.php/management-2/4488-sec-kim-on-the-2027-budget-ang-pirma-simula-pa-lang-yan">DBM on signing and line-item vetoes</a></p>
+    </section>
+
+    <section class="retention-panel" id="funding-changes" aria-labelledby="funding-title">
+      <h2 id="funding-title">Which original projects gained and lost the most?</h2>
+      <p>Change from the original NEP to ratified bicam. Project names link to source pages. <a href="dpwh-nep-retention-bicam-funding-changes.csv" download>Download all 2,039 lines with increases or cuts</a></p>
+      <div class="outcome-projects">
+        <div id="funding-winners">
+          <h3>Biggest funding winners</h3>
+          <ul>
+            <li><a href="https://budget-assets.bettergov.ph/bicam/2027/pdf/gaa2027-vol-ic.pdf#page=297">Taft Avenue drainage</a> <strong>+₱428.20M</strong></li>
+            <li><a href="https://budget-assets.bettergov.ph/bicam/2027/pdf/gaa2027-vol-ic.pdf#page=238">Arteche–Jipapad–Rawis Road, Eastern Samar</a> <strong>+₱205.65M</strong></li>
+            <li><a href="https://budget-assets.bettergov.ph/bicam/2027/pdf/gaa2027-vol-ic.pdf#page=222">Calbayog City Coastal Road Special Bridge</a> <strong>+₱200.00M</strong></li>
+          </ul>
+        </div>
+        <div id="funding-losers">
+          <h3>Biggest funding losers</h3>
+          <ul>
+            <li><a href="https://budget-assets.bettergov.ph/bicam/2027/pdf/gaa2027-vol-ic.pdf#page=1055">Laguna Lakeshore Road Network Phase I</a> <strong>−₱33.71B</strong></li>
+            <li><a href="https://budget-assets.bettergov.ph/bicam/2027/pdf/gaa2027-vol-ic.pdf#page=1054">Bataan–Cavite Interlink Bridge</a> <strong>−₱14.95B</strong></li>
+            <li><a href="https://budget-assets.bettergov.ph/bicam/2027/pdf/gaa2027-vol-ic.pdf#page=1056">Pasig–Marikina River Channel Improvement Phase IV</a> <strong>−₱8.15B</strong></li>
+          </ul>
+        </div>
+      </div>
+      <p>The amounts describe changes in allocations. They measure neither project quality nor whether the amounts were released.</p>
     </section>
 
     <section class="retention-panel" id="fy2016-2027" aria-labelledby="annual-title">
@@ -52,42 +113,6 @@
         </table>
       </div>
       <p>Historical increases and reductions count confirmed matches only. A dash means the archive screen has not established how many lines went to zero. The CSV includes the confirmed funding changes in pesos. <a href="dpwh-nep-retention-history.csv" download>Download the annual data</a> · <a href="dpwh-nep-retention-history-lines.zip" download>Download the year-by-year project matches</a></p>
-    </section>
-
-    <section class="retention-panel" id="fy2027" aria-labelledby="stages-title">
-      <h2 id="stages-title">FY2027 NEP efficiency by budget stage</h2>
-      <p>NEP efficiency is the percentage of original project lines that kept any funding. A line counts equally whether its allocation went up, stayed the same, or went down. The December 23 ratified bicam report is the latest FY2027 stage in this analysis. <a href="https://www.dbm.gov.ph/index.php/management-2/4488-sec-kim-on-the-2027-budget-ang-pirma-simula-pa-lang-yan">DBM budget status</a></p>
-      <div class="retention-legend"><span>Survival rate</span></div>
-      <ul class="retention-chart">
-        <li><h3>House bill</h3><div class="retention-bars">
-          <div class="retention-bar"><span class="sr-only">Lines still funded</span><i style="--value:88.3%" aria-hidden="true"></i><strong>88.3%</strong></div>
-        </div></li>
-        <li><h3>Senate bill</h3><div class="retention-bars">
-          <div class="retention-bar"><span class="sr-only">Lines still funded</span><i style="--value:84.4%" aria-hidden="true"></i><strong>84.4%</strong></div>
-        </div></li>
-        <li><h3>Ratified bicam</h3><div class="retention-bars">
-          <div class="retention-bar"><span class="sr-only">Lines still funded</span><i style="--value:86.5%" aria-hidden="true"></i><strong>86.5%</strong></div>
-        </div></li>
-      </ul>
-      <p class="retention-note">Bicam restored funding to 384 original project lines that had gone to zero in the Senate bill and zeroed 144 others. That brought a net 240 original project lines back into funding relative to the Senate bill.</p>
-    </section>
-
-    <section class="retention-panel" id="funding-changes" aria-labelledby="funding-title">
-      <h2 id="funding-title">FY2027 funding increases and cuts</h2>
-      <p>Each row compares the same 11,420 funded executive-proposal lines with a later stage. “Reduced” counts lines that still had some funding. “Zeroed” counts lines that lost it all.</p>
-      <div class="table-wrap" role="region" aria-label="Funding outcomes by FY2027 stage" tabindex="0">
-        <table class="funding-table">
-          <thead><tr><th scope="col">Stage</th><th scope="col" class="amount">Increased</th><th scope="col" class="amount">Unchanged</th><th scope="col" class="amount">Reduced</th><th scope="col" class="amount">Zeroed</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">House bill</th><td class="amount">203 <small>+₱5.02B</small></td><td class="amount">9,670</td><td class="amount">206 <small>−₱87.35B</small></td><td class="amount">1,341 <small>−₱75.67B</small></td></tr>
-            <tr><th scope="row">Senate bill</th><td class="amount">161 <small>+₱4.15B</small></td><td class="amount">9,312</td><td class="amount">167 <small>−₱57.20B</small></td><td class="amount">1,780 <small>−₱98.24B</small></td></tr>
-            <tr><th scope="row">Ratified bicam</th><td class="amount">239 <small>+₱5.85B</small></td><td class="amount">9,381</td><td class="amount">260 <small>−₱123.88B</small></td><td class="amount">1,540 <small>−₱80.18B</small></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>The biggest increase on a line already funded in the NEP was drainage along Taft Avenue, up <strong>₱428.20M</strong>. Laguna Lakeshore Road Network Phase I had the biggest cut, down <strong>₱33.71B</strong>, but remained funded. <a href="https://budget-assets.bettergov.ph/bicam/2027/pdf/gaa2027-vol-ic.pdf#page=297">Taft Avenue in the bicam report</a> · <a href="https://budget-assets.bettergov.ph/bicam/2027/pdf/gaa2027-vol-ic.pdf#page=1055">Laguna Lakeshore in the bicam report</a></p>
-      <p class="retention-note">Bicam retained <strong>64.4% of the original pesos</strong> on the same lines, down from 72.9% in the Senate. This funding measure caps each line at its proposed amount. Neither cuts nor increases affect the survival rate as long as a line still has funding.</p>
-      <p>Total project funding in the same comparison rose from ₱572.92B in the NEP to ₱609.08B in bicam, up 6.3%. Original project lines still accounted for ₱374.72B, including increases above their original amounts. The other ₱234.36B went to lines with zero NEP funding.</p>
     </section>
 
     <section class="retention-panel" id="zero-nep" aria-labelledby="additions-title">

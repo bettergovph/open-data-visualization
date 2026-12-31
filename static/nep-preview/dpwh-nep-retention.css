@@ -114,3 +114,31 @@
 .fap-funding-labels span:first-child strong { color: #983a31; }
 .fap-funding-labels span:last-child strong { color: #076f5d; }
 .fap-context-title { margin-top: 20px; }
+.outcome-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); }
+.outcome-facts div:nth-child(2) { border-top-color: #087b66; background: #eaf5f0; }
+.outcome-facts div:nth-child(3) { border-top-color: #a23d32; background: #fbefed; }
+.outcome-facts a { display: inline-block; margin-top: 6px; font-size: .9rem; }
+.stage-outcomes tbody tr:last-child { background: #edf3fa; }
+.deviation-chart .retention-bar { grid-template-columns: minmax(0, 1fr) 6.25em; }
+.deviation-chart li:last-child i {
+  background: linear-gradient(to right, #a23d32 var(--value), #eaf0f6 var(--value));
+}
+.deviation-stages { padding-left: 1.4em; }
+.deviation-stages li + li { margin-top: .5em; }
+.outcome-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 12px;
+  margin-block: 14px 0;
+}
+.outcome-projects > div { background: #eaf5f0; border-radius: 6px; padding: 14px; }
+.outcome-projects > div + div { background: #fbefed; }
+.outcome-projects ul { list-style: none; padding: 0; margin: 0; }
+.outcome-projects li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-block: 6px;
+  gap: 10px;
+}
+.outcome-projects strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
