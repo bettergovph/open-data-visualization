@@ -142,3 +142,121 @@
   gap: 10px;
 }
 .outcome-projects strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.stage-history-figure { margin: 18px 0 0; }
+.stage-history-figure h3 { margin-bottom: 4px; }
+.stage-history-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-block: 12px 9px;
+  font-size: .86rem;
+}
+.stage-history-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+}
+.stage-history-legend span::before {
+  content: "";
+  display: inline-block;
+  width: .55rem;
+  height: .55rem;
+  border-radius: var(--marker-radius);
+  background: var(--stage-color);
+}
+.stage-history-house { --stage-color: #9a4e0a; --marker-radius: 0; }
+.stage-history-senate { --stage-color: #087b66; --marker-radius: 50%; }
+.stage-history-bicam { --stage-color: #793b91; --marker-radius: 1px; }
+.stage-history-signed { --stage-color: #1b629e; --marker-radius: 3px; }
+.stage-history-legend .stage-history-bicam::before { transform: rotate(45deg); }
+.stage-history-legend .stage-history-signed::before { width: .92rem; height: .32rem; }
+
+.stage-history-chart { font-variant-numeric: tabular-nums; }
+.stage-history-row {
+  display: grid;
+  grid-template-columns: 3.8rem minmax(0, 1fr) 5.3rem;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  border-bottom: 1px solid var(--line);
+  font-size: .88rem;
+}
+.stage-history-axis {
+  font-size: .77rem;
+  color: var(--muted);
+  font-weight: 650;
+  text-align: right;
+}
+.stage-history-ticks { grid-column: 2; position: relative; height: 1.15rem; }
+.stage-history-ticks span {
+  position: absolute;
+  left: var(--at);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.stage-history-track {
+  position: relative;
+  min-width: 0;
+  height: 32px;
+  background: linear-gradient(to right, #f8fafc var(--zero), #f0f6fc 0);
+}
+.stage-history-track::before {
+  content: "";
+  position: absolute;
+  left: var(--zero);
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid #879bb0;
+}
+.stage-history-track i {
+  position: absolute;
+  left: var(--at);
+  width: 7px;
+  height: 7px;
+  transform: translateX(-50%);
+  border-radius: var(--marker-radius);
+  background: var(--stage-color);
+}
+.stage-history-track .stage-history-house { top: 1px; }
+.stage-history-track .stage-history-senate { top: 8px; }
+.stage-history-track .stage-history-bicam { top: 15px; transform: translateX(-50%) rotate(45deg); }
+.stage-history-track .stage-history-signed {
+  top: 24px;
+  height: 6px;
+  left: min(var(--zero), var(--at));
+  width: max(2px, calc(max(var(--zero), var(--at)) - min(var(--zero), var(--at))));
+  transform: none;
+}
+.stage-history-value { text-align: right; white-space: nowrap; color: var(--navy); }
+.stage-history-value small { display: block; color: var(--stage-color, var(--muted)); font-size: .68rem; }
+.stage-history-row[data-year="2027"] .stage-history-value { color: #793b91; }
+.stage-history-value small.stage-pct-inline { color: var(--muted); font-weight: 600; font-size: .72rem; }
+#dpwh-stage-totals td.amount, #dpwh-stage-totals th.amount { white-space: nowrap; }
+.stage-delta-pos { color: #1b629e; font-weight: 650; }
+.stage-delta-neg { color: #983a31; font-weight: 650; }
+.stage-delta-bicam { color: #793b91; font-weight: 650; }
+.stage-pct-figure { margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.stage-pct-figure h3 { margin-bottom: 4px; }
+.stage-pct-figure + .stage-pct-figure { margin-top: 18px; }
+.stage-pct-svg, .stage-traj-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.svg-grid { stroke: #dde5ef; stroke-width: 1; stroke-dasharray: 3 3; }
+.svg-zero { stroke: #6f869e; stroke-width: 1.2; }
+.svg-tick { fill: #4a5d71; font-size: 11px; }
+.svg-val { font-size: 11px; font-weight: 700; }
+.svg-yr { fill: #102b50; font-size: 11.5px; font-weight: 650; }
+.svg-sub { fill: #793b91; font-size: 9.5px; font-weight: 650; }
+.svg-panel-title { font-size: 12.5px; font-weight: 750; }
+.svg-mini { fill: #4a5d71; font-size: 10.5px; font-weight: 650; }
+.svg-pt-val { font-size: 10px; font-weight: 700; }
+.stage-traj-note { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+@media (max-width: 480px) {
+  .stage-history-row { grid-template-columns: 3.2rem minmax(0, 1fr) 4.6rem; gap: 5px; font-size: .78rem; }
+  .stage-history-axis { font-size: .65rem; }
+}
