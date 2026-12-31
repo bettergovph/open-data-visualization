@@ -260,3 +260,14 @@
   .stage-history-row { grid-template-columns: 3.2rem minmax(0, 1fr) 4.6rem; gap: 5px; font-size: .78rem; }
   .stage-history-axis { font-size: .65rem; }
 }
+.section-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.svg-legend-txt { fill: #33485e; font-size: 11px; font-weight: 600; }
+.svg-inbar { fill: #fff; font-size: 11px; font-weight: 700; }
+.section-chart-figure { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
+.section-chart-figure h3 { margin-bottom: 4px; }
