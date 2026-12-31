@@ -294,3 +294,45 @@
 .svg-matrix-lbl { fill: #102b50; font-size: 11.5px; font-weight: 650; }
 .svg-matrix-top { font-size: 10.5px; font-weight: 750; }
 .svg-matrix-sub { font-size: 9px; font-weight: 600; opacity: .9; }
+.veto-pill {
+  display: inline-block;
+  font-size: .74rem;
+  font-weight: 720;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  letter-spacing: .01em;
+}
+.veto-high { background: #f7dfdc; color: #8f2f26; }
+.veto-med { background: #faedd5; color: #8c530b; }
+.veto-watch { background: #efe7f5; color: #6b3280; }
+.veto-low { background: #d9ede6; color: #076856; }
+.veto-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.veto-card {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-top: 3.5px solid #6188af;
+  border-radius: 7px;
+  background: #fff;
+}
+.veto-card.tier-high { border-top-color: #a23d32; background: #fdf6f5; }
+.veto-card.tier-med { border-top-color: #c27803; background: #fdfaf3; }
+.veto-card.tier-watch { border-top-color: #793b91; background: #f8f4fb; }
+.veto-card.tier-low { border-top-color: #087b66; background: #f3faf7; }
+.veto-card h3 { font-size: 1.02rem; margin: 6px 0 4px; color: var(--navy); }
+.veto-card .veto-amt { font-size: 1.45rem; font-weight: 780; color: var(--navy); font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+.veto-card p { font-size: .88rem; margin: 6px 0 0; line-height: 1.45; }
+.veto-card .veto-src { font-size: .8rem; color: var(--muted); margin-top: 8px; }
+.token-list { display: grid; gap: 10px; margin-top: 12px; padding: 0; list-style: none; }
+.token-list li {
+  padding: 11px 14px;
+  border-left: 3px solid #6188af;
+  background: #f4f7fb;
+  border-radius: 0 6px 6px 0;
+  font-size: .92rem;
+}
