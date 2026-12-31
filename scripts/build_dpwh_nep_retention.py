@@ -44,6 +44,12 @@ def main():
             sum(later for _, later in amounts),
             sum(nep == 0 and later > 0 for nep, later in amounts),
             sum(later for nep, later in amounts if nep == 0),
+            sum(later > nep for nep, later in original),
+            sum(0 < later < nep for nep, later in original),
+            sum(later == 0 for _, later in original),
+            sum(max(0, later - nep) for nep, later in original),
+            sum(nep - later for nep, later in original if 0 < later < nep),
+            sum(nep for nep, later in original if later == 0),
         ])
 
     with (PREVIEW / "dpwh-nep-retention-fy2026-fap.csv").open(newline="") as source:
@@ -70,6 +76,8 @@ def main():
             "year", "scope", "stage", "nep_lines", "nep_php", "still_funded_lines",
             "same_amount_lines", "original_php_retained", "stage_funded_lines",
             "stage_php", "nep_zero_funded_lines", "nep_zero_funded_php",
+            "increased_lines", "reduced_lines", "zeroed_lines", "increase_php",
+            "reduction_on_funded_lines_php", "reduction_on_zeroed_lines_php",
         ])
         writer.writerows(metrics)
 

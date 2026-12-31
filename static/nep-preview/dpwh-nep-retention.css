@@ -71,3 +71,15 @@
 @media (max-width: 560px) {
   .retention-chart li { grid-template-columns: 1fr; }
 }
+.funding-table small { display: block; color: var(--muted); font-size: .79rem; }
+.history-table th:first-child { min-width: 7em; }
+.history-table td:last-child { white-space: nowrap; }
+.history-table .history-rate { min-width: 7.5rem; color: var(--navy); font-variant-numeric: tabular-nums; }
+.history-track {
+  display: block;
+  background: #eaf0f6;
+  border-radius: 2px;
+  height: .45rem;
+  margin-top: .2rem;
+}
+.history-track i { display: block; width: var(--value); height: 100%; background: #1b629e; border-radius: inherit; }

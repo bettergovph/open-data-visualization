@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DPWH NEP efficiency · BetterGov Research</title>
-  <meta name="description" content="Track how many DPWH project lines and how much of their original funding survive from the executive proposal through Congress.">
+  <meta name="description" content="Track which executive-proposed DPWH project lines survive and which receive increases or cuts.">
   <link rel="stylesheet" href="senate-floor-proposals.css?v=8c53271c4dcc">
   <link rel="stylesheet" href="dpwh-nep-retention.css">
 </head>
@@ -14,36 +14,78 @@
   </header>
   <main class="shell retention">
     <section class="intro" aria-labelledby="page-title">
-      <p class="eyebrow">DPWH · FY2027 RATIFIED BICAM AND FY2026 SIGNED GAA</p>
+      <p class="eyebrow">DPWH · FY2016–FY2027</p>
       <h1 id="page-title">How much of the President’s DPWH budget survived?</h1>
-      <p class="lead">Congress kept funding for about 87 of every 100 FY2027 DPWH lines proposed by the executive, and kept about ₱64 of every ₱100 originally requested on those same lines.</p>
+      <p class="lead">About 87 of every 100 executive-proposed DPWH project lines kept funding in FY2027 bicam. The funding changed on 499 of the surviving lines.</p>
       <dl class="retention-facts">
         <div><dt>Original lines still funded</dt><dd>86.5%</dd><small>9,880 of 11,420</small></div>
-        <div><dt>Original amounts still on those lines</dt><dd>64.4%</dd><small>₱368.87B of ₱572.92B</small></div>
+        <div><dt>Original lines with funding increases</dt><dd>239</dd><small>₱5.85B above the NEP</small></div>
+        <div><dt>Original lines with funding cuts</dt><dd>1,800</dd><small>₱204.06B below the NEP, including 1,540 zeroed lines</small></div>
         <div><dt>House and Senate additions per 100 original lines</dt><dd>35.5</dd><small>4,051 distinct lines worth ₱131.22B</small></div>
       </dl>
-      <p class="retention-links"><a href="#fy2027">Follow the bills</a> <a href="#fy2026">Compare with FY2026</a> <a href="#methodology">Read the methodology</a> <a href="bicam-dpwh-restorations.html">Bicam overview</a></p>
+      <p class="retention-links"><a href="#fy2016-2027">See all years</a> <a href="#fy2027">Follow the bills</a> <a href="#funding-changes">See funding increases and cuts</a> <a href="#fy2026">Compare with FY2026</a> <a href="#methodology">Read the methodology</a> <a href="bicam-dpwh-restorations.html">Bicam overview</a></p>
+    </section>
+
+    <section class="retention-panel" id="fy2016-2027" aria-labelledby="annual-title">
+      <h2 id="annual-title">DPWH project survival from FY2016 to FY2027</h2>
+      <p>The historical archive screen measures the share of individually listed local project lines we could confirm in the same year’s signed GAA. A year marked <strong>≥</strong> shows a minimum among the lines screened. The screen leaves uncertain matches unresolved. A project may have been renamed, moved, split, or missed in a scanned schedule. FY2027 uses the matched bicam dataset and includes foreign-assisted lines.</p>
+      <div class="table-wrap" role="region" aria-label="Annual project survival and funding outcomes" tabindex="0">
+        <table class="funding-table history-table">
+          <thead><tr><th scope="col">Fiscal year and stage</th><th scope="col" class="amount">NEP lines</th><th scope="col">Survival</th><th scope="col" class="amount">Increased</th><th scope="col" class="amount">Unchanged</th><th scope="col" class="amount">Reduced</th><th scope="col" class="amount">Zeroed</th><th scope="col" class="amount">Unresolved</th><th scope="col">Sources</th></tr></thead>
+          <tbody>
+          <!-- annual comparison start -->
+            <tr><th scope="row">FY2016<small>Signed GAA</small></th><td class="amount">10,244<small>Screened local lines</small></td><td class="history-rate"><strong>≥51.5%</strong><span class="history-track" aria-hidden="true"><i style="--value:51.5%"></i></span></td><td class="amount">183</td><td class="amount">4,970</td><td class="amount">132</td><td class="amount">—</td><td class="amount">4,959</td><td><a href="https://www.dbm.gov.ph/wp-content/uploads/NEP2016/DetailsofDPWH.pdf" aria-label="FY2016 NEP source">NEP</a> · <a href="https://www.dbm.gov.ph/wp-content/uploads/GAA/GAA2016/UACS/Excel/DPWH.xls" aria-label="FY2016 Signed GAA source">GAA</a></td></tr>
+            <tr><th scope="row">FY2017<small>Signed GAA</small></th><td class="amount">10,734<small>Screened local lines</small></td><td class="history-rate"><strong>≥43.6%</strong><span class="history-track" aria-hidden="true"><i style="--value:43.6%"></i></span></td><td class="amount">192</td><td class="amount">4,266</td><td class="amount">229</td><td class="amount">—</td><td class="amount">6,047</td><td><a href="https://www.dbm.gov.ph/wp-content/uploads/NEP2017/DETAILED%20ANNEX%20-%20DPWH.pdf" aria-label="FY2017 NEP source">NEP</a> · <a href="https://www.dbm.gov.ph/wp-content/uploads/GAA/GAA2017/TechGAAExcel/DPWH/A.xls" aria-label="FY2017 Signed GAA source">GAA</a></td></tr>
+            <tr><th scope="row">FY2018<small>Signed GAA</small></th><td class="amount">15,818<small>Screened local lines</small></td><td class="history-rate"><strong>≥47.8%</strong><span class="history-track" aria-hidden="true"><i style="--value:47.8%"></i></span></td><td class="amount">227</td><td class="amount">7,065</td><td class="amount">271</td><td class="amount">—</td><td class="amount">8,255</td><td><a href="https://www.dbm.gov.ph/wp-content/uploads/NEP2018/DETAILED%20ANNEX%20-%20DPWH.pdf" aria-label="FY2018 NEP source">NEP</a> · <a href="https://www.dbm.gov.ph/wp-content/uploads/GAA/GAA2018/GAA2018.xls" aria-label="FY2018 Signed GAA source">GAA</a></td></tr>
+            <tr><th scope="row">FY2019<small>Signed GAA</small></th><td class="amount">15,755<small>Screened local lines</small></td><td class="history-rate"><strong>≥47.2%</strong><span class="history-track" aria-hidden="true"><i style="--value:47.2%"></i></span></td><td class="amount">327</td><td class="amount">6,741</td><td class="amount">374</td><td class="amount">—</td><td class="amount">8,313</td><td><a href="https://www.dbm.gov.ph/wp-content/uploads/NEP%202019/DETAILED%20ANNEX%20-%20DPWH.pdf" aria-label="FY2019 NEP source">NEP</a> · <a href="https://www.dbm.gov.ph/wp-content/uploads/GAA/GAA2019/TechGAA2019/DPWH/A.pdf" aria-label="FY2019 Signed GAA source">GAA</a></td></tr>
+            <tr><th scope="row">FY2020<small>Signed GAA</small></th><td class="amount">14,268<small>Screened local lines</small></td><td class="history-rate"><strong>≥61.1%</strong><span class="history-track" aria-hidden="true"><i style="--value:61.1%"></i></span></td><td class="amount">341</td><td class="amount">8,068</td><td class="amount">321</td><td class="amount">—</td><td class="amount">5,538</td><td><a href="https://www.dbm.gov.ph/wp-content/uploads/NEP2020/Details-of-DPWH.pdf" aria-label="FY2020 NEP source">NEP</a> · <a href="https://budget.bettergov.ph/hgab/2027/contractors" aria-label="FY2020 Signed GAA source">GAA</a></td></tr>
+            <tr><th scope="row">FY2021<small>Signed GAA</small></th><td class="amount">5,845<small>Screened local lines</small></td><td class="history-rate"><strong>≥85.0%</strong><span class="history-track" aria-hidden="true"><i style="--value:85.0%"></i></span></td><td class="amount">0</td><td class="amount">4,970</td><td class="amount">2</td><td class="amount">—</td><td class="amount">873</td><td><a href="https://www.dbm.gov.ph/wp-content/uploads/NEP2021/Details-of-DPWH.pdf" aria-label="FY2021 NEP source">NEP</a> · <a href="https://budget.bettergov.ph/hgab/2027/contractors" aria-label="FY2021 Signed GAA source">GAA</a></td></tr>
+            <tr><th scope="row">FY2022<small>Signed GAA</small></th><td class="amount">16,121<small>Screened local lines</small></td><td class="history-rate"><strong>≥85.3%</strong><span class="history-track" aria-hidden="true"><i style="--value:85.3%"></i></span></td><td class="amount">83</td><td class="amount">13,393</td><td class="amount">289</td><td class="amount">—</td><td class="amount">2,356</td><td><a href="https://www.dbm.gov.ph/wp-content/uploads/NEP2022/Details-of-DPWH.pdf" aria-label="FY2022 NEP source">NEP</a> · <a href="https://budget.bettergov.ph/hgab/2027/contractors" aria-label="FY2022 Signed GAA source">GAA</a></td></tr>
+            <tr><th scope="row">FY2023<small>Signed GAA</small></th><td class="amount">13,413<small>Screened local lines</small></td><td class="history-rate"><strong>≥63.2%</strong><span class="history-track" aria-hidden="true"><i style="--value:63.2%"></i></span></td><td class="amount">99</td><td class="amount">8,149</td><td class="amount">241</td><td class="amount">—</td><td class="amount">4,924</td><td><a href="https://www.dbm.gov.ph/wp-content/uploads/NEP2023/Details-of-DPWH.pdf" aria-label="FY2023 NEP source">NEP</a> · <a href="https://budget.bettergov.ph/hgab/2027/contractors" aria-label="FY2023 Signed GAA source">GAA</a></td></tr>
+            <tr><th scope="row">FY2024<small>Signed GAA</small></th><td class="amount">16,146<small>Screened local lines</small></td><td class="history-rate"><strong>≥64.2%</strong><span class="history-track" aria-hidden="true"><i style="--value:64.2%"></i></span></td><td class="amount">212</td><td class="amount">9,771</td><td class="amount">386</td><td class="amount">—</td><td class="amount">5,777</td><td><a href="https://www.dbm.gov.ph/wp-content/uploads/NEP2024/Details-of-DPWH.pdf" aria-label="FY2024 NEP source">NEP</a> · <a href="https://budget.bettergov.ph/hgab/2027/contractors" aria-label="FY2024 Signed GAA source">GAA</a></td></tr>
+            <tr><th scope="row">FY2025<small>Signed GAA</small></th><td class="amount">17,568<small>Screened local lines</small></td><td class="history-rate"><strong>≥60.2%</strong><span class="history-track" aria-hidden="true"><i style="--value:60.2%"></i></span></td><td class="amount">198</td><td class="amount">10,013</td><td class="amount">369</td><td class="amount">—</td><td class="amount">6,988</td><td><a href="https://www.dbm.gov.ph/wp-content/uploads/NEP2025/Details-of-DPWH.pdf" aria-label="FY2025 NEP source">NEP</a> · <a href="https://budget.bettergov.ph/hgab/2027/contractors" aria-label="FY2025 Signed GAA source">GAA</a></td></tr>
+            <tr><th scope="row">FY2026<small>Signed GAA</small></th><td class="amount">15,045<small>Screened local lines</small></td><td class="history-rate"><strong>≥12.4%</strong><span class="history-track" aria-hidden="true"><i style="--value:12.4%"></i></span></td><td class="amount">126</td><td class="amount">383</td><td class="amount">1,366</td><td class="amount">—</td><td class="amount">13,170</td><td><a href="https://www.dbm.gov.ph/wp-content/uploads/NEP2026/Details-of-DPWH.pdf" aria-label="FY2026 NEP source">NEP</a> · <a href="https://budget.bettergov.ph/hgab/2027/contractors" aria-label="FY2026 Signed GAA source">GAA</a></td></tr>
+            <tr><th scope="row">FY2027<small>Ratified bicam</small></th><td class="amount">11,420<small>Matched comparison</small></td><td class="history-rate"><strong>86.5%</strong><span class="history-track" aria-hidden="true"><i style="--value:86.5%"></i></span></td><td class="amount">239</td><td class="amount">9,381</td><td class="amount">260</td><td class="amount">1,540</td><td class="amount">0</td><td><a href="https://www.dbm.gov.ph/index.php/2027/national-expenditure-program-fy-2027" aria-label="FY2027 NEP source">NEP</a> · <a href="https://budget.bettergov.ph/bicam/2027/dpwh?view=projects" aria-label="FY2027 Ratified bicam source">Bicam</a></td></tr>
+          <!-- annual comparison end -->
+          </tbody>
+        </table>
+      </div>
+      <p>Historical increases and reductions count confirmed matches only. A dash means the archive screen has not established how many lines went to zero. The CSV includes the confirmed funding changes in pesos. <a href="dpwh-nep-retention-history.csv" download>Download the annual data</a> · <a href="dpwh-nep-retention-history-lines.zip" download>Download the year-by-year project matches</a></p>
     </section>
 
     <section class="retention-panel" id="fy2027" aria-labelledby="stages-title">
       <h2 id="stages-title">FY2027 NEP efficiency by budget stage</h2>
-      <p>Every percentage uses the same original executive proposal as its baseline. The December 23 ratified bicam report is the latest FY2027 stage in this analysis. <a href="https://www.dbm.gov.ph/index.php/management-2/4488-sec-kim-on-the-2027-budget-ang-pirma-simula-pa-lang-yan">DBM budget status</a></p>
-      <div class="retention-legend"><span>Lines still funded</span><span>Original pesos retained</span></div>
+      <p>NEP efficiency is the percentage of original project lines that kept any funding. A line counts equally whether its allocation went up, stayed the same, or went down. The December 23 ratified bicam report is the latest FY2027 stage in this analysis. <a href="https://www.dbm.gov.ph/index.php/management-2/4488-sec-kim-on-the-2027-budget-ang-pirma-simula-pa-lang-yan">DBM budget status</a></p>
+      <div class="retention-legend"><span>Survival rate</span></div>
       <ul class="retention-chart">
         <li><h3>House bill</h3><div class="retention-bars">
           <div class="retention-bar"><span class="sr-only">Lines still funded</span><i style="--value:88.3%" aria-hidden="true"></i><strong>88.3%</strong></div>
-          <div class="retention-bar"><span class="sr-only">Original pesos retained</span><i style="--value:71.5%" aria-hidden="true"></i><strong>71.5%</strong></div>
         </div></li>
         <li><h3>Senate bill</h3><div class="retention-bars">
           <div class="retention-bar"><span class="sr-only">Lines still funded</span><i style="--value:84.4%" aria-hidden="true"></i><strong>84.4%</strong></div>
-          <div class="retention-bar"><span class="sr-only">Original pesos retained</span><i style="--value:72.9%" aria-hidden="true"></i><strong>72.9%</strong></div>
         </div></li>
         <li><h3>Ratified bicam</h3><div class="retention-bars">
           <div class="retention-bar"><span class="sr-only">Lines still funded</span><i style="--value:86.5%" aria-hidden="true"></i><strong>86.5%</strong></div>
-          <div class="retention-bar"><span class="sr-only">Original pesos retained</span><i style="--value:64.4%" aria-hidden="true"></i><strong>64.4%</strong></div>
         </div></li>
       </ul>
-      <p class="retention-note">Bicam restored funding to 384 original project lines that had gone to zero in the Senate bill and zeroed 144 others. The net gain was 240 funded lines, while the amount of original funding retained fell by ₱48.61B. In bicam, 9,381 lines kept their exact NEP amount, 260 stayed funded at a lower amount, 239 gained funding above the NEP amount, and 1,540 went to zero.</p>
+      <p class="retention-note">Bicam restored funding to 384 original project lines that had gone to zero in the Senate bill and zeroed 144 others. That brought a net 240 original project lines back into funding relative to the Senate bill.</p>
+    </section>
+
+    <section class="retention-panel" id="funding-changes" aria-labelledby="funding-title">
+      <h2 id="funding-title">FY2027 funding increases and cuts</h2>
+      <p>Each row compares the same 11,420 funded executive-proposal lines with a later stage. “Reduced” counts lines that still had some funding. “Zeroed” counts lines that lost it all.</p>
+      <div class="table-wrap" role="region" aria-label="Funding outcomes by FY2027 stage" tabindex="0">
+        <table class="funding-table">
+          <thead><tr><th scope="col">Stage</th><th scope="col" class="amount">Increased</th><th scope="col" class="amount">Unchanged</th><th scope="col" class="amount">Reduced</th><th scope="col" class="amount">Zeroed</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">House bill</th><td class="amount">203 <small>+₱5.02B</small></td><td class="amount">9,670</td><td class="amount">206 <small>−₱87.35B</small></td><td class="amount">1,341 <small>−₱75.67B</small></td></tr>
+            <tr><th scope="row">Senate bill</th><td class="amount">161 <small>+₱4.15B</small></td><td class="amount">9,312</td><td class="amount">167 <small>−₱57.20B</small></td><td class="amount">1,780 <small>−₱98.24B</small></td></tr>
+            <tr><th scope="row">Ratified bicam</th><td class="amount">239 <small>+₱5.85B</small></td><td class="amount">9,381</td><td class="amount">260 <small>−₱123.88B</small></td><td class="amount">1,540 <small>−₱80.18B</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The biggest increase on a line already funded in the NEP was drainage along Taft Avenue, up <strong>₱428.20M</strong>. Laguna Lakeshore Road Network Phase I had the biggest cut, down <strong>₱33.71B</strong>, but remained funded. <a href="https://budget-assets.bettergov.ph/bicam/2027/pdf/gaa2027-vol-ic.pdf#page=297">Taft Avenue in the bicam report</a> · <a href="https://budget-assets.bettergov.ph/bicam/2027/pdf/gaa2027-vol-ic.pdf#page=1055">Laguna Lakeshore in the bicam report</a></p>
+      <p class="retention-note">Bicam retained <strong>64.4% of the original pesos</strong> on the same lines, down from 72.9% in the Senate. This funding measure caps each line at its proposed amount. Neither cuts nor increases affect the survival rate as long as a line still has funding.</p>
       <p>Total project funding in the same comparison rose from ₱572.92B in the NEP to ₱609.08B in bicam, up 6.3%. Original project lines still accounted for ₱374.72B, including increases above their original amounts. The other ₱234.36B went to lines with zero NEP funding.</p>
     </section>
 
@@ -77,19 +119,20 @@
           <div class="retention-bar"><span class="sr-only">Original pesos retained</span><i style="--value:12.9%" aria-hidden="true"></i><strong>12.9%</strong></div>
         </div></li>
       </ul>
-      <p><strong>FY2026.</strong> The 40 foreign-assisted project lines went from ₱100.00B in the original NEP to ₱17.70B in the signed GAA. Each kept a positive amount below its original proposal. The executive itself also revised the overall DPWH proposal in September 2025, so the change from the original FY2026 NEP covers both executive and legislative revisions. <a href="dpwh-nep-retention-fy2026-fap.csv" download>Download the 40 matched lines</a> · <a href="https://pco.gov.ph/news_releases/dpwh-budget-cut-by-p252b-after-pbbms-review-order/">Presidential Communications Office on the revision</a></p>
+      <p><strong>FY2026.</strong> The 40 foreign-assisted project lines went from ₱100.00B in the original NEP to ₱17.70B in the signed GAA. Each kept a positive amount below its original proposal. The executive itself also revised the overall DPWH proposal in September 2025, so the change from the original FY2026 NEP covers executive and legislative revisions. <a href="dpwh-nep-retention-fy2026-fap.csv" download>Download the 40 matched lines</a> · <a href="https://pco.gov.ph/news_releases/dpwh-budget-cut-by-p252b-after-pbbms-review-order/">Presidential Communications Office on the revision</a></p>
       <p><strong>FY2027.</strong> The 25 originally funded foreign-assisted lines went from ₱117.75B to ₱15.14B in bicam. Their ₱102.61B reduction accounts for about half of the ₱204.06B in original DPWH project funding that did not carry over. The other project lines retained 77.7% of their original funding. <a href="bicam-dpwh-restorations.html?records=dpwh&amp;pattern=down#budget-reversals">See the 20 House-funded foreign-assisted lines that bicam cut from the Senate bill</a></p>
-      <p class="retention-note">The verified FY2026 project match covers the foreign-assisted schedule. A department-wide FY2026 rate requires a comparable match of the locally funded lines.</p>
+      <p class="retention-note">The FY2026 crosswalk covers the full foreign-assisted schedule. The annual archive screen reports local project matches above.</p>
     </section>
 
     <section class="retention-panel" id="methodology" aria-labelledby="method-title">
       <h2 id="method-title">How NEP efficiency is measured</h2>
-      <p>The National Expenditure Program (NEP) is the executive proposal. The General Appropriations Act (GAA) is the signed budget. We use “NEP efficiency” as a measure of proposal retention through the budget process. It answers two questions.</p>
+      <p>The National Expenditure Program (NEP) is the executive proposal. The General Appropriations Act (GAA) is the signed budget. “NEP efficiency” measures survival of the project lines. Funding changes answer a separate question about how those allocations moved.</p>
       <dl class="retention-method">
         <div><dt>How many original lines kept funding?</dt><dd>Divide lines funded in both the original NEP and the later version by all lines with positive NEP funding.</dd></div>
         <div><dt>How much of the original funding stayed on those lines?</dt><dd>For each funded NEP line, count the smaller of its NEP amount and its later amount. Sum those amounts and divide by the total originally proposed. Increases on some lines therefore cannot offset cuts on others.</dd></div>
       </dl>
       <p>The FY2027 figures use the 19,138 distinct matched DPWH project rows from the December 28 snapshot. The project rows exclude department and program totals. A budget line is the unit of analysis. Several lines can finance separate components of one physical project, and the matching can miss projects moved, split, or renamed across budget stages. The FY2026 foreign-assisted match uses titles and loan identifiers from the original and signed DPWH schedules, counting each project total once.</p>
+      <p>The historical screen matches normalized titles and uses the implementing office and amount to resolve repeated titles when both records identify them. The original counts cover local project lines recovered from the annexes. Coverage varies by year. FY2021, for example, includes 5,845 lines worth ₱134.16B from a wider local operations schedule. The annual percentages reflect both underlying project survival and how many lines the archive screen could reconcile. Historical data come from DBM’s detailed NEP schedules and enacted DPWH budget workbooks or the BetterGov GAA extracts. The annual CSV includes the original amount recovered from the scanned lines for each year.</p>
       <p>The rates show how extensively the budget changed and where to ask for explanations. Judging whether those changes improved the budget would require evidence about project need, cost, readiness, and results.</p>
       <p class="retention-links"><a href="dpwh-nep-retention-summary.csv" download>Download chart data</a> <a href="https://budget.bettergov.ph/bicam/2027/dpwh?view=projects">FY2027 matched project data</a> <a href="https://www.pna.gov.ph/article/senate-flags-p266-b-dpwh-projects-for-further-scrutiny">Published FY2027 NEP project count</a> <a href="https://www.dbm.gov.ph/wp-content/uploads/NEP2026/Details-of-DPWH.pdf#page=725">FY2026 NEP schedule</a> <a href="https://www.dbm.gov.ph/wp-content/uploads/GAA/GAA2026/DBM-OFFICIAL-GAZETTE-FY-2026_VOLUME-1-C.pdf#page=926">FY2026 signed GAA schedule</a></p>
     </section>
