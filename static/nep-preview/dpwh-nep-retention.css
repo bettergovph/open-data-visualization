@@ -24,7 +24,7 @@
   scroll-margin-top: 12px;
 }
 .retention-panel p { margin-block: 10px 0; }
-.retention-panel .table-wrap { margin-block: 14px; }
+.retention-panel .table-wrap { position: relative; margin-block: 14px; }
 .retention-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 14px; font-size: .9rem; }
 .retention-legend span::before {
   content: "";
@@ -324,6 +324,7 @@
 .veto-card.tier-med { border-top-color: #c27803; background: #fdfaf3; }
 .veto-card.tier-watch { border-top-color: #793b91; background: #f8f4fb; }
 .veto-card.tier-low { border-top-color: #087b66; background: #f3faf7; }
+.veto-card .veto-pill { white-space: normal; }
 .veto-card h3 { font-size: 1.02rem; margin: 6px 0 4px; color: var(--navy); }
 .veto-card .veto-amt { font-size: 1.45rem; font-weight: 780; color: var(--navy); font-variant-numeric: tabular-nums; margin-bottom: 6px; }
 .veto-card p { font-size: .88rem; margin: 6px 0 0; line-height: 1.45; }
